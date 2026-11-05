@@ -1,0 +1,93 @@
+name: Publish EV dashboard to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build, validate and deploy website
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Validate data and types
+        working-directory: web
+        run: npm run check
+
+      - name: Build static dashboard for repository subpath
+        working-directory: web
+        env:
+          VITE_BASE_PATH: /germany-ev-charging-dashboard/
+        run: npm run build
+
+      - name: Verify generated site files and allow-list
+        working-directory: web
+        run: |
+          test -s dist/index.html
+          test -s dist/data/dashboard.json
+          test -s dist/data/germany-states.geo.json
+          test -s dist/data/geo-attribution.md
+          test -s dist/branding/favicon.ico
+          test -s dist/branding/icon-32.png
+          test -s dist/branding/icon-64.png
+          test -s dist/branding/icon-180.png
+          test ! -e dist/branding/icon-192.png
+          test ! -e dist/branding/icon-512.png
+          test ! -e dist/branding/icon-1024.png
+
+          asset_count=$(find dist/assets -maxdepth 1 -type f -name '*.js' | wc -l | tr -d ' ')
+          css_count=$(find dist/assets -maxdepth 1 -type f -name '*.css' | wc -l | tr -d ' ')
+          test "$asset_count" -eq 1
+          test "$css_count" -eq 1
+
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              dist/index.html|dist/data/dashboard.json|dist/data/germany-states.geo.json|dist/data/geo-attribution.md|dist/branding/favicon.ico|dist/branding/icon-32.png|dist/branding/icon-64.png|dist/branding/icon-180.png|dist/assets/*.js|dist/assets/*.css)
+                ;;
+              *)
+                echo "ERROR: Unexpected production artifact: $path"
+                exit 1
+                ;;
+            esac
+          done < <(find dist -type f -print0)
+
+          if grep -E 'src="/assets/|href="/assets/|href="/favicon' dist/index.html; then
+            echo 'ERROR: Found a root-relative asset URL incompatible with GitHub Pages.'
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

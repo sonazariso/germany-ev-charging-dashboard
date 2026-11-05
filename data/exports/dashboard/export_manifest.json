@@ -1,0 +1,42 @@
+{
+  "export_version": "batch19-tableau-exports-2026-11-03-v1",
+  "exports": [
+    {
+      "column_count": 14,
+      "filename": "national_charging_2026_09_30.csv",
+      "row_count": 1,
+      "sha256": "df9cd80325ec8faa7829aeb46ad3a755ff50d60c5872d97842a517af7508bf41",
+      "validation_status": "PASS"
+    },
+    {
+      "column_count": 15,
+      "filename": "state_charging_2026_09_30.csv",
+      "row_count": 16,
+      "sha256": "df36137c44e61b0da8fb9c20e80ff6ce59abb6d2cd0891e5da9ed6daefd202e5",
+      "validation_status": "PASS"
+    },
+    {
+      "column_count": 23,
+      "filename": "bbsr_type_charging_2025_geography.csv",
+      "row_count": 4,
+      "sha256": "0f61f86cccbeb254027b8aed7ae5a29ad12a64d8cc91b6be7ee843d32d54b589",
+      "validation_status": "PASS"
+    },
+    {
+      "column_count": 28,
+      "filename": "state_ev_charging_comparison_2026.csv",
+      "row_count": 16,
+      "sha256": "8c2102cc3f32221f06f8f21eebe93039a4b42070cf65eda6f18e35187f9b9d62",
+      "validation_status": "PASS"
+    },
+    {
+      "column_count": 10,
+      "filename": "kba_national_stock_history.csv",
+      "row_count": 33,
+      "sha256": "48bc403b70954366eec1977a7e3c025b54cf69b601cd0902e4630978ff0dd024",
+      "validation_status": "PASS"
+    }
+  ],
+  "validation_status": "PASS",
+  "scope_note": "Sanitized dashboard-only manifest. Raw workbooks, private reference paths, and repository-history provenance are intentionally omitted from this candidate."
+}
