@@ -1,7 +1,7 @@
 # Germany EV Charging Analytics — web dashboard
 
 This directory contains the static React/TypeScript/Vite dashboard for the
-Batch 46 sanitized release candidate.
+Batch 47 QA-corrected sanitized release candidate.
 
 ## Routes
 
@@ -14,6 +14,12 @@ Batch 46 sanitized release candidate.
 - `#quality` — unnumbered Data Quality & Methodology appendix
 
 Reports 06 and 08 are not implemented.
+
+The Batch 47 QA correction keeps Report 05 interval labels synchronized with
+the selected period, uses a zero lower bound for all-nonnegative growth
+rankings, and prevents incompatible Report 07 state/operator selections from
+producing an empty state chart. It does not change prepared KPI values or the
+privacy contract.
 
 ## Run and validate
 

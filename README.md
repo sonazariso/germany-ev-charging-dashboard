@@ -1,10 +1,12 @@
-# Germany EV Charging Analytics — Batch 46 release candidate
+# Germany EV Charging Analytics — Batch 47 release candidate
 
 An interactive, descriptive dashboard for Germany’s published charging
 register and registered electric-vehicle stock.
 
 **Local candidate status:** all six approved reports plus the unnumbered Data
-Quality & Methodology section are implemented and validated locally. The
+Quality & Methodology section are implemented and validated locally. Batch 47
+also applies the validated Report 05 interval/axis presentation corrections
+and the Report 07 incompatible-filter correction. The
 public GitHub Pages baseline remains the earlier four-report release until a
 future owner-approved push and deployment.
 
@@ -96,7 +98,7 @@ rows in Geographic View, the BBSR category controls in Urban vs. Rural, the
 metric toggle and sortable table in Fleet & Charging, period/state controls in
 EV Adoption, and the operator/state selectors, search, sort, and reset controls
 in Charging Operator Landscape. `#quality` provides the evidence and
-interpretation boundary for all reports.
+interpretation boundary for Reports 01–05 and 07.
 
 All routes use hash navigation, so they work from the repository root and the
 GitHub Pages project path. The candidate preserves the base path
@@ -151,7 +153,7 @@ branding retain their separate terms; MIT does not expand those rights. See
 [`ATTRIBUTION.md`](ATTRIBUTION.md) for BNetzA CC BY 4.0, KBA and BBSR
 DL-DE/by-2.0, GeoJSON Unlicense, derived-data notices, and branding evidence.
 
-The public baseline and the local Batch 46 candidate are deliberately
+The public baseline and the local Batch 47 candidate are deliberately
 different release states: the earlier public commit remains available at the
 links above, while this candidate is prepared for a future owner-approved
-publication step. No push or deployment was performed for Batch 46.
+publication step. No push or deployment was performed for Batch 47.

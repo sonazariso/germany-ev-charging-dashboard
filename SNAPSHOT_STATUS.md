@@ -1,4 +1,4 @@
-# Snapshot status — Batch 46
+# Snapshot status — Batch 47
 
 Date: 2026-11-09
 
@@ -6,7 +6,15 @@ Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED**.
 
 This independent candidate contains the six approved numbered reports and the
 unnumbered Data Quality & Methodology section. It is locally validated but has
-not been pushed, uploaded, dispatched, deployed, or published by Batch 46.
+not been pushed, uploaded, dispatched, deployed, or published by Batch 47.
+
+Batch 47 applies two presentation-only corrections to the candidate source:
+Report 05 now keeps interval labels synchronized with the selected period and
+uses zero as the lower growth-ranking bound when all values are nonnegative;
+Report 07 scopes operator choices to the selected state and clears an
+incompatible state/operator selection before rendering the distribution chart.
+Prepared KPI values, aggregation rules, dependencies, and privacy fields are
+unchanged.
 
 ## Public baseline
 
@@ -24,7 +32,7 @@ That public baseline exposes the earlier four routes:
 - `#urban-rural`
 - `#fleet-charging`
 
-The Batch 46 candidate additionally contains `#ev-adoption`, `#operators`,
+The Batch 47 candidate additionally contains `#ev-adoption`, `#operators`,
 and `#quality`; those candidate routes are not claimed as live until a future
 owner-approved push, Pages workflow run, and public verification.
 
