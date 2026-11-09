@@ -16,10 +16,24 @@
       "validation_status": "PASS"
     },
     {
+      "column_count": 27,
+      "filename": "bbsr_district_charging_2025_geography.csv",
+      "row_count": 400,
+      "sha256": "ae1f80513f071afdde2ac1fc3b885881cef296a22180769ecd09a62eb66288bc",
+      "validation_status": "PASS"
+    },
+    {
       "column_count": 23,
       "filename": "bbsr_type_charging_2025_geography.csv",
       "row_count": 4,
       "sha256": "0f61f86cccbeb254027b8aed7ae5a29ad12a64d8cc91b6be7ee843d32d54b589",
+      "validation_status": "PASS"
+    },
+    {
+      "column_count": 13,
+      "filename": "kba_state_ev_stock_2026.csv",
+      "row_count": 48,
+      "sha256": "d41bf606ff2aaeb82580555879a009d9aca0bab70167afe6db526e299609122b",
       "validation_status": "PASS"
     },
     {
@@ -35,8 +49,29 @@
       "row_count": 33,
       "sha256": "48bc403b70954366eec1977a7e3c025b54cf69b601cd0902e4630978ff0dd024",
       "validation_status": "PASS"
+    },
+    {
+      "column_count": 8,
+      "filename": "operator_charging_2026_09_30.csv",
+      "row_count": 7139,
+      "sha256": "5d3e790445bd708d2e24f8dce2aefb0f90a72dda5a6a0c807f1f5695996ef693",
+      "validation_status": "PASS"
+    },
+    {
+      "column_count": 5,
+      "filename": "preparation/power_band_distribution_2026_09_30.csv",
+      "row_count": 4,
+      "sha256": "95df11bca202a77ff4fc0928f6d2588c5f5bf821837ae976a7fb75d9a437016",
+      "validation_status": "PASS"
+    },
+    {
+      "column_count": 5,
+      "filename": "preparation/equipment_status_breakdown_2026_09_30.csv",
+      "row_count": 2,
+      "sha256": "35c58ab18e1c7e1e04c3893bf22f75633f26a6b186f48c9deb589f29eae1a0ff",
+      "validation_status": "PASS"
     }
   ],
   "validation_status": "PASS",
-  "scope_note": "Sanitized dashboard-only manifest. Raw workbooks, private reference paths, and repository-history provenance are intentionally omitted from this candidate."
+  "scope_note": "Sanitized dashboard-only manifest for the Batch 46 release candidate. Raw workbooks, DuckDB objects, private source paths, internal reports, and repository-history provenance are intentionally omitted."
 }

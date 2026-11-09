@@ -1,25 +1,24 @@
 # Contributing
 
-This repository contains a reproducible analytics workflow and a static React
-dashboard. Contributions should preserve source lineage, dates, grains, and
-the publication boundaries documented in [the README](README.md) and
-[the release checklist](docs/release-checklist.md).
+This repository contains a sanitized static dashboard snapshot. Contributions
+must preserve the source dates, analytical grains, privacy boundary, and
+limitations documented in [README.md](README.md) and
+[ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Before opening a change
 
-- Read `AGENTS.md`, `PROJECT_STATUS.md`, and the relevant methodology/KPI
-  documents.
-- Do not add raw XLSX workbooks, DuckDB files, WAL/backups, private notes,
-  uncontrolled exports, credentials, or machine-specific paths.
-- Keep BNetzA equipment rows separate from charging-point slots, and keep KBA
-  registration stock separate from the BBSR charging-only reference.
-- Do not promote a KPI or geographic mapping without updating its evidence and
-  readiness status.
+- Do not add raw workbooks, DuckDB files/WALs, private notes, uncontrolled
+  exports, credentials, machine-specific paths, screenshots, or unused
+  branding assets.
+- Keep equipment records separate from charging-point slots.
+- Keep KBA registered stock separate from the charging-only BBSR geography.
+- Do not expose individual or uncertain operator labels, source identifiers,
+  addresses, coordinates, EVSE IDs, Public Keys, or other row-level fields.
+- Do not add Reports 06 or 08 without an approved scope change.
 
-## Web changes
+## Validate web changes
 
-From `web/`, use the pinned Node/npm environment described in
-[`docs/setup.md`](docs/setup.md):
+From `web/`:
 
 ```bash
 npm ci
@@ -27,16 +26,17 @@ npm run check
 npm run build
 ```
 
-The web preparation script reads only the six approved CSV inputs and the
-local 16-state GeoJSON. It must not write to DuckDB or source workbooks.
+For a GitHub Pages rehearsal, use:
 
-## Review expectations
+```bash
+VITE_BASE_PATH=/germany-ev-charging-dashboard/ npm run build
+```
 
-Document the reason for the change, affected source dates/grains, validation
-commands and any remaining limitation. For visual changes, inspect the actual
-running dashboard and record the viewport, interaction and overflow results;
-do not add AI-generated or mock screenshots as product evidence.
+Inspect the actual running dashboard at all seven hash routes, including the
+responsive layout and browser console. Keep the workflow manual-only.
 
-Keep commits local unless the owner separately approves a remote, push, upload,
-or publication. An `origin` remote is configured, but no remote action was
-taken in this Batch.
+## Publication boundary
+
+Keep commits local unless the owner explicitly approves a remote action,
+upload, push, or deployment. Do not rewrite history or modify the original
+private analytics repository from this sanitized snapshot.

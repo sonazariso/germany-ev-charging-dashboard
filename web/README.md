@@ -1,0 +1,69 @@
+# Germany EV Charging Analytics — web dashboard
+
+This directory contains the static React/TypeScript/Vite dashboard for the
+Batch 46 sanitized release candidate.
+
+## Routes
+
+- `#national` — National Summary
+- `#geographic` — Geographic View with charging-only historical district detail
+- `#urban-rural` — Urban vs. Rural Charging Infrastructure
+- `#fleet-charging` — EV Fleet & Charging Regional Distribution
+- `#ev-adoption` — Regional EV Adoption Dynamics
+- `#operators` — privacy-safe Charging Operator Landscape
+- `#quality` — unnumbered Data Quality & Methodology appendix
+
+Reports 06 and 08 are not implemented.
+
+## Run and validate
+
+```bash
+npm ci
+npm run dev
+```
+
+To rebuild and validate the browser contract:
+
+```bash
+npm run prepare:data
+npm run check
+npm run build
+npm run preview
+```
+
+For the GitHub Pages project path:
+
+```bash
+VITE_BASE_PATH=/germany-ev-charging-dashboard/ npm run build
+```
+
+The check runs deterministic data preparation, the Report 04 contract test,
+the Report 05 contract test, the Report 07 privacy/reconciliation test, and
+TypeScript validation. The browser uses only `public/data/dashboard.json` and
+the local 16-state GeoJSON.
+
+## Approved public inputs
+
+The preparation script reads only the sanitized aggregate CSV contracts in the
+repository’s dashboard export directory and the local map asset. It validates
+their hashes, shapes, dates, expected states, duplicate keys, national/state
+reconciliations, BBSR 400/401 relationship, Report 05 48-row state/date
+contract, and Report 07 privacy fields before writing the runtime JSON.
+
+The operator contract has one row per public operator bucket × federal state ×
+BNetzA date. Individual and uncertain labels are grouped as `Withheld
+individual operators`; no source IDs, addresses, coordinates, EVSE IDs, Public
+Keys, raw point keys, or personal operator names reach the browser.
+
+## Interpretation boundary
+
+Equipment and point-slot counts remain separate. Power bands use the maximum
+valid declared power token per point. KBA values are registered stock, not
+sales or registrations. BBSR is a historical charging-only geographic
+reference. Ratios, shares, rankings, and stock changes are descriptive and do
+not measure utilization, demand, adequacy, reliability, queueing, energy,
+shortage, surplus, or causality.
+
+Source dates and detailed attribution are in the root
+[`README.md`](../README.md), [`ATTRIBUTION.md`](../ATTRIBUTION.md), and
+[`public/data/geo-attribution.md`](public/data/geo-attribution.md).

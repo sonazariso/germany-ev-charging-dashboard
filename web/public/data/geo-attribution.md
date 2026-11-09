@@ -15,7 +15,7 @@ The geometry is used only for state-level visualization. Charging and vehicle
 values come from the validated Batch 19 / Batch 21 exports and are not inferred
 from the geometry.
 
-## Candidate release notice
+## Public release notice
 
 Source: DeutschlandGeoJSON, `2_bundeslaender/4_niedrig.geo.json`; GIS-DATA /
 DIVA-GIS credit retained; source repository license: Unlicense. This local

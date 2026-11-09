@@ -1,173 +1,157 @@
-# Germany EV Charging Analytics
+# Germany EV Charging Analytics — Batch 46 release candidate
 
-An interactive Data Analyst portfolio dashboard for descriptive analysis of
-Germany's published public-charging infrastructure and registered electric
-vehicle stock.
+An interactive, descriptive dashboard for Germany’s published charging
+register and registered electric-vehicle stock.
 
-**Live dashboard:** [Open Germany EV Charging Analytics](https://sonazariso.github.io/germany-ev-charging-dashboard/)
-  · **[Public repository](https://github.com/sonazariso/germany-ev-charging-dashboard)**
+**Local candidate status:** all six approved reports plus the unnumbered Data
+Quality & Methodology section are implemented and validated locally. The
+public GitHub Pages baseline remains the earlier four-report release until a
+future owner-approved push and deployment.
 
-The public release is a sanitized 46-file snapshot. It contains the static
-React/TypeScript dashboard source, validated derived extracts, a low-resolution
-16-state map, source notices, and the GitHub Pages workflow. It is not the
-complete private upstream analytics pipeline: raw workbooks, DuckDB objects,
-internal reports, private reference material, and local development history
-are intentionally outside this repository.
+**Public baseline:** [repository](https://github.com/sonazariso/germany-ev-charging-dashboard)
+· [dashboard](https://sonazariso.github.io/germany-ev-charging-dashboard/)
 
-## Project objective
+## Project boundary
 
-The dashboard makes official German statistics easier to explore while keeping
-reference dates, aggregation grain, source limitations, and interpretation
-boundaries visible. It addresses four practical questions:
+This repository is an independent sanitized dashboard snapshot. It contains
+the static React/TypeScript application, validated aggregate extracts, a local
+16-state map, source notices, approved branding, and the manual GitHub Pages
+workflow. It is not the complete private analytics project: raw workbooks,
+DuckDB objects, internal reports, private reference material, source-ingestion
+modules, and the original development history are intentionally excluded.
 
-1. What is the national scale of the published charging register, and how are
-   point slots distributed across declared power bands and equipment status?
-2. How do charging points, fast-point share, BEV penetration, and registered
-   BEV distribution vary across Germany's 16 federal states?
-3. How does charging technology composition differ across the four historical
-   BBSR settlement-structural types?
-4. How has national BEV and PHEV passenger-car stock changed across the
-   available KBA observations, and how do state BEV and charging-point shares
-   compare descriptively?
+Reports 06 and 08 are not included. The browser reads the prepared
+`web/public/data/dashboard.json` and local GeoJSON; it does not connect to
+DuckDB, raw workbooks, or an external API.
 
-These are descriptive questions. The dashboard does not estimate demand,
-utilization, reliability, adequacy, investment need, or causal relationships.
+## Reports and routes
 
-## Official data sources
+The six numbered reports are:
 
-| Source | Reference date / stand | Use in the dashboard | Terms and reference |
-| --- | --- | --- | --- |
-| Bundesnetzagentur (BNetzA), Ladesäulenregister | 2026-09-30 | Equipment, charging-point slots, declared power bands, status, and state aggregates | [Official register notice](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Kraftfahrt-Bundesamt (KBA), FZ 27 | 2026-07-01 | National BEV/PHEV history and 16-state passenger-car stock comparison | [GovData FZ 27 record](https://www.govdata.de/suche/daten/fz-27-2026-bestand-an-kraftfahrzeugen-und-kraftfahrzeuganhangern-nach-ausgewahlten-merkmalen-bu) · [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) |
-| Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR), `Raumgliederungen-Referenzen-2025` | Geographic stand 2025-12-31 | Historical four-category, charging-only comparison | [BBSR reference page](https://www.bbsr.bund.de/BBSR/DE/forschung/raumbeobachtung/Raumabgrenzungen/downloads/download-referenzen.html) · [official workbook](https://www.bbsr.bund.de/BBSR/DE/forschung/raumbeobachtung/Raumabgrenzungen/downloads/raumgliederungen-referenzen-2025.xlsx?__blob=publicationFile&v=3) · [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) |
-| DeutschlandGeoJSON / GIS-DATA (DIVA-GIS) | Current low-resolution source geometry | 16-state visualization only; metrics are not calculated from geometry | [Source repository](https://github.com/isellsoap/deutschlandGeoJSON) · [Unlicense](https://github.com/isellsoap/deutschlandGeoJSON/blob/main/LICENSE.md) |
+| Report | Hash route | Scope |
+| --- | --- | --- |
+| National Summary | `#national` | BNetzA equipment, point-slot, power-band, status, and national KBA history measures. |
+| Geographic View | `#geographic` | 16-state map and comparison plus a charging-only historical BBSR district drill-down. |
+| Urban vs. Rural Charging Infrastructure | `#urban-rural` | Four historical BBSR settlement-structural types and charging technology mix. |
+| EV Fleet & Charging Regional Distribution | `#fleet-charging` | 16-state registered BEV and charging-point distributions with descriptive share differences. |
+| Regional EV Adoption Dynamics | `#ev-adoption` | KBA BEV/PHEV registered-stock changes for January, April, and July 2026. |
+| Charging Operator Landscape | `#operators` | Privacy-screened operator-label/state aggregates from the published BNetzA register. |
 
-The complete release notices, changed-data statements, local geometry credit,
-and exact file hashes are in [`ATTRIBUTION.md`](ATTRIBUTION.md) and
+`#quality` is an unnumbered **Data Quality & Methodology** section. It records
+source dates, reconciliation checks, KPI definitions, privacy boundaries and
+limitations; it does not create a new report or KPI.
+
+## Official sources and dates
+
+| Source | Date / stand | Dashboard use |
+| --- | --- | --- |
+| Bundesnetzagentur (BNetzA), Ladesäulenregister | `2026-09-30` | Equipment, populated point slots, declared power, status, state and operator aggregates. |
+| Kraftfahrt-Bundesamt (KBA), FZ 27 | `2026-01-01`, `2026-04-01`, `2026-07-01` | Registered passenger-car, BEV and PHEV stock at national/state grains. |
+| Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR), 2025 reference tables | Geographic stand `2025-12-31` | Historical four-category charging-only district classification. |
+| DeutschlandGeoJSON / GIS-DATA (DIVA-GIS) | Local low-resolution geometry | 16-state visualization only; metrics are not inferred from geometry. |
+
+Required source notices, changed-data statements, licenses, and exact file
+hashes are in [`ATTRIBUTION.md`](ATTRIBUTION.md) and
 [`web/public/data/geo-attribution.md`](web/public/data/geo-attribution.md).
 
-## Data preparation and analytical approach
+## Methodology and KPI boundaries
 
-The public repository starts from sanitized, source-derived dashboard extracts
-under [`data/exports/dashboard/`](data/exports/dashboard/). The private upstream
-ingestion and DuckDB workflow is not included. The deterministic preparation
-script [`web/scripts/prepare-data.mjs`](web/scripts/prepare-data.mjs):
+- Equipment records and charging-point slots are separate grains. The
+  validated snapshot reconciles **117,662 equipment records** and **211,253
+  populated charging-point slots**.
+- Point power is classified once using the maximum valid value parsed from a
+  point’s declared power tokens: normal `≤22 kW`, fast `>22 and <150 kW`, high
+  power `≥150 and <350 kW`, and ultra-fast `≥350 kW`. The result is **156,155
+  normal** and **55,098 fast** point slots, including **40,950 at least
+  150 kW** and **6,950 at least 350 kW**.
+- State comparisons use dated KBA `2026-07-01` stock and BNetzA `2026-09-30`
+  infrastructure. State shares are composition measures, not infrastructure
+  adequacy measures.
+- Report 05 uses 48 rows: 16 named states × three KBA dates. BEV penetration
+  is `BEV stock / passenger-car stock × 100`; change percentages use the
+  earlier stock; contribution is each state’s BEV change divided by the
+  16-state BEV change. Official `Deutschland` and the `Sonstige` residual are
+  reconciled separately and never assigned to a named state.
+- The district drill-down reconciles **400 historical BBSR target units from
+  401 source components**. It is charging-only, has no district geometry, and
+  does not publish a district BEV-to-charger ratio. Shared KBA Trier code
+  `07211` is not allocated or duplicated.
+- Report 07 uses the exact trimmed raw `Betreiber` label × state × snapshot
+  grain internally. Before public generation, individual and uncertain labels
+  are grouped under **Withheld individual operators**. The public export has
+  **7,139 rows**, **5,756 buckets**, and withholds **12,867 equipment** and
+  **19,936 point slots**. It contains no equipment IDs, addresses,
+  coordinates, EVSE IDs, Public Keys, display names, or personal operator
+  names. Visible labels are not asserted to be unique legal entities.
 
-- reads the CSV/JSON extracts and preserves source dates and source-file hashes;
-- validates field types, dates, expected dimensions, state membership, and the
-  four BBSR categories;
-- derives fast-point shares and mutually exclusive declared-power bands from
-  the approved extracts;
-- combines the public runtime model into
-  [`web/public/data/dashboard.json`](web/public/data/dashboard.json); and
-- loads the local GeoJSON as a separate visualization asset without using an
-  external map API.
+The preparation script and the committed export manifest validate dates, field
+shapes, state membership, duplicate keys, national/state totals, the 33-row
+KBA history, the 48-row Report 05 contract, the 400/401 BBSR reconciliation,
+operator privacy fields, and the 16 map features.
 
-The analytical grain is kept explicit. Equipment records and charging-point
-slots are separate measures. Power bands are based on the maximum parsed
-declared power per point slot:
+## User guide
 
-- Normal: `≤22 kW`
-- Fast: `>22 and <150 kW`
-- High power: `≥150 and <350 kW`
-- Ultra-fast: `≥350 kW`
+Open a hash route from the dashboard shell. Use the state selector and map/table
+rows in Geographic View, the BBSR category controls in Urban vs. Rural, the
+metric toggle and sortable table in Fleet & Charging, period/state controls in
+EV Adoption, and the operator/state selectors, search, sort, and reset controls
+in Charging Operator Landscape. `#quality` provides the evidence and
+interpretation boundary for all reports.
 
-The state comparison covers the 16 federal states. It compares each state's
-share of the 16-state BEV stock with its share of the 16-state charging-point
-total; the displayed percentage-point difference is a composition measure, not
-a supply-gap or adequacy metric. The BBSR view is a historical charging-only
-classification and does not join vehicle stock to BBSR types.
+All routes use hash navigation, so they work from the repository root and the
+GitHub Pages project path. The candidate preserves the base path
+`/germany-ev-charging-dashboard/` in the manual workflow. The production
+artifact is allow-listed to the HTML, one hashed JS bundle, one hashed CSS
+bundle, prepared JSON, local GeoJSON, the geometry notice, and four direct
+branding files.
 
-Validation controls include national and state reconciliation, mutually
-exclusive power-band totals, 33 unique KBA history observations, 400
-historical BBSR target units from 401 source components, 16 unique map
-features, and share totals that reconcile to 100%. The sanitized export
-manifest records the public CSV shapes, hashes, and validation status in
-[`data/exports/dashboard/export_manifest.json`](data/exports/dashboard/export_manifest.json).
-
-## Interactive report views
-
-- [National Summary](https://sonazariso.github.io/germany-ev-charging-dashboard/#national)
-  — headline equipment, point-slot, fast-point, BEV-stock, and nominal-power
-  measures; power-band mix and distribution; equipment status; and a 33-point
-  national BEV/PHEV history. Power-band segments and bars can be highlighted.
-- [Geographic View](https://sonazariso.github.io/germany-ev-charging-dashboard/#geographic)
-  — a local 16-state map, charging-point ranking, fast-point share, BEV
-  penetration, and state selection/highlighting.
-- [Urban vs. Rural Charging Infrastructure](https://sonazariso.github.io/germany-ev-charging-dashboard/#urban-rural)
-  — absolute point-slot totals, linked 100% technology-mix comparison, and a
-  table for the four historical BBSR settlement-structural types.
-- [EV Fleet & Charging Regional Distribution](https://sonazariso.github.io/germany-ev-charging-dashboard/#fleet-charging)
-  — 16-state BEV stock and charging distributions, share difference in
-  percentage points, a context-only BEVs-per-point ratio, and a sortable linked
-  table.
-
-All navigation is hash-based, so the four views work from a static GitHub Pages
-site without server-side routing.
-
-## Technologies
-
-- React `19.1.1` and React DOM `19.1.1`
-- TypeScript `5.9.3`
-- Vite `7.3.7`
-- Apache ECharts `5.6.0`
-- Lucide React `0.468.0`
-- Node.js 22 / npm with the committed `web/package-lock.json`
-- GitHub Actions and GitHub Pages for the manual static deployment
-
-`echarts@5.6.0` remains under the accepted, time-limited risk boundary through
-2026-12-04. No dependency update is part of this documentation follow-up.
-
-## Local setup and validation
+## Local setup and checks
 
 ```bash
-git clone https://github.com/sonazariso/germany-ev-charging-dashboard.git
-cd germany-ev-charging-dashboard/web
+cd web
 npm ci
 npm run check
 VITE_BASE_PATH=/germany-ev-charging-dashboard/ npm run build
 ```
 
-For local development, run `npm run dev` from `web/`. To preview the exact
-GitHub Pages build after `npm run build`, run `npm run preview`; use the
-repository-prefixed path `/germany-ev-charging-dashboard/` when the base path
-is set. The manual workflow repeats `npm ci`, `npm run check`, the Pages-base
-build, and a generated-artifact allow-list before deployment.
+For local interaction, run `npm run dev`. To inspect the production artifact,
+run `npm run preview` after the build. The check includes the deterministic
+data preparation, Report 04 contract test, Report 05 contract test, Report 07
+privacy/reconciliation test, and TypeScript validation.
 
-## Known limitations
+The dependency set is unchanged: React `19.1.1`, TypeScript `5.9.3`, Vite
+`7.3.7`, ECharts `5.6.0`, and Lucide React `0.468.0`. The accepted ECharts
+review boundary remains `2026-12-04`; no dependency upgrade is part of this
+candidate.
 
-- The BNetzA register is a published notification register, not a complete
-  census of every publicly accessible charger. A point slot is not a connector
-  count, and equipment status is a snapshot label rather than uptime.
-- BNetzA infrastructure is dated 2026-09-30 while the latest KBA stock
-  comparison is dated 2026-07-01. Cross-source comparisons are therefore not
-  contemporaneous.
-- The 16-state comparison excludes the national `Sonstige` BEV subtotal; its
-  denominators must not be combined with the 16-state totals.
-- The 401 BNetzA source combinations map to 400 distinct KBA codes. Trier city
-  and Trier-Saarburg share KBA code `07211`; its stock is joined once and is
-  never allocated between the two source rows. The operational crosswalk has
-  documented provisional qualifications and is not an official boundary
-  gazetteer.
-- BBSR uses the 2025-12-31 geographic stand and is applied here only as a
-  historical charging classification. The harmonized Hanau/Main-Kinzig
-  treatment does not claim an official 2026 Hanau classification, and no
-  KBA-to-BBSR vehicle-stock join is used.
-- The data do not support utilization, energy delivered, sessions, queue times,
-  reliability, shortage/surplus, adequacy, investment need, or causality. Map
-  geometry is for visual recognition only.
+## Limitations
+
+- The BNetzA register is a published notification register, not a census of
+  every publicly accessible charger. A point slot is not a connector count,
+  and status is a snapshot label rather than uptime.
+- BNetzA infrastructure and KBA stock dates differ. The BBSR classification
+  has a separate 2025 geographic stand. Cross-source ratios, rankings and
+  shares are descriptive only.
+- Registered stock changes are not registrations, sales, demand or causal
+  effects. The dashboard does not measure utilization, sessions, energy,
+  queue times, reliability, real-time availability, shortage, surplus,
+  adequacy, investment need, or grid impact.
+- The 16-state regional scope excludes `Sonstige`; it must not be silently
+  combined with named-state totals. Provisional geographic mappings remain
+  visible as quality caveats.
+- Operator names are not normalized into legal entities. The privacy screen is
+  conservative and may withhold small sole proprietorships or uncertain
+  organization labels.
 
 ## License and attribution
 
 Project code and documentation are provided under the included
 [MIT License](LICENSE). Official datasets, derived extracts, map geometry, and
-branding retain separate source and reuse terms; see
-[`ATTRIBUTION.md`](ATTRIBUTION.md) for the required notices and links.
+branding retain their separate terms; MIT does not expand those rights. See
+[`ATTRIBUTION.md`](ATTRIBUTION.md) for BNetzA CC BY 4.0, KBA and BBSR
+DL-DE/by-2.0, GeoJSON Unlicense, derived-data notices, and branding evidence.
 
-The owner declared that the four included runtime branding files were
-generated with ChatGPT for this project. A separate pre-existing Adobe
-publish-kit record provides export/publish-kit provenance and byte identity;
-it is not treated as a substitute for a missing generation history. The exact
-file hashes are preserved in `ATTRIBUTION.md`. The 34 audited screenshots and
-the unused `icon-192.png`, `icon-512.png`, and `icon-1024.png` are excluded;
-no additional screenshots or assets are part of this release.
+The public baseline and the local Batch 46 candidate are deliberately
+different release states: the earlier public commit remains available at the
+links above, while this candidate is prepared for a future owner-approved
+publication step. No push or deployment was performed for Batch 46.

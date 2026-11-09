@@ -1,58 +1,66 @@
-# Snapshot status — Batch 42
+# Snapshot status — Batch 46
 
-Date: 2026-11-05
+Date: 2026-11-09
 
-Result: **RELEASE_PUBLIC_VERIFIED**.
+Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED**.
 
-The sanitized public release is available at
+This independent candidate contains the six approved numbered reports and the
+unnumbered Data Quality & Methodology section. It is locally validated but has
+not been pushed, uploaded, dispatched, deployed, or published by Batch 46.
+
+## Public baseline
+
+The existing public repository is
 <https://github.com/sonazariso/germany-ev-charging-dashboard>, with the
-canonical dashboard at
-<https://sonazariso.github.io/germany-ev-charging-dashboard/>. The release is
-the independent zero-parent initial commit
-`a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`, and the specified manual Pages
-workflow completed successfully in
-[Actions run 42016860923](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923).
+canonical baseline dashboard at
+<https://sonazariso.github.io/germany-ev-charging-dashboard/>. Its verified
+baseline commit is `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`, and the recorded
+successful workflow is [Actions run 42016860923](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923).
 
-The published repository contains the sanitized dashboard source, validated
-derived extracts, notices, local map geometry, direct runtime branding, and
-deployment workflow. It is not the complete private upstream analytics
-pipeline. Raw workbooks, DuckDB objects, internal reports, private reference
-material, and the original development history are not included.
-
-## Verified report routes
+That public baseline exposes the earlier four routes:
 
 - `#national`
 - `#geographic`
 - `#urban-rural`
 - `#fleet-charging`
 
-The owner confirmed that all four reports opened on Mac and iPhone. This is an
-owner-confirmed availability statement, not an independently performed device
-or live functional-interaction test. Previous local mobile functional QA is
-preserved separately in the upstream project documentation.
+The Batch 46 candidate additionally contains `#ev-adoption`, `#operators`,
+and `#quality`; those candidate routes are not claimed as live until a future
+owner-approved push, Pages workflow run, and public verification.
 
-## Preserved release boundary
+## Candidate scope
 
-- The four approved direct runtime branding files remain byte-for-byte
-  unchanged, with their exact SHA-256 values recorded in `ATTRIBUTION.md`.
-- All 34 audited visual-QA screenshots remain excluded.
-- `icon-192.png`, `icon-512.png`, and `icon-1024.png` remain excluded because
-  they have no runtime or workflow dependency.
-- No screenshots or other assets were added by this documentation follow-up.
-- The source/data/KPI values, dates, analytical semantics, dashboard design,
-  dependency versions, and ECharts `5.6.0` remain unchanged.
+- Six reports: National Summary, Geographic View, Urban vs. Rural Charging
+  Infrastructure, EV Fleet & Charging Regional Distribution, Regional EV
+  Adoption Dynamics, and Charging Operator Landscape.
+- One unnumbered Data Quality & Methodology section.
+- The existing design, navigation, four approved runtime branding files,
+  local 16-state map, ECharts `5.6.0`, and GitHub Pages base path are retained.
+- Reports 06 and 08 are absent.
 
-## Attribution record
+## Validation boundary
 
-`ATTRIBUTION.md` separates the owner’s declaration that the branding was
-generated with ChatGPT, the pre-existing Adobe publish-kit export/byte-match
-evidence, exact file identity, and service-level terms. It does not invent a
-missing product, account, date, prompt, session, or generation history.
+The candidate’s deterministic preparation contract validates 117,662 equipment
+records, 211,253 charging-point slots, 156,155 normal points, 55,098 fast
+points, 48 Report 05 rows, 400 BBSR target units from 401 source components,
+33 national KBA observations, 7,139 privacy-safe operator rows, and 16 map
+features. The operator export retains the approved
+`Withheld individual operators` suppression bucket and does not expose
+individual or uncertain labels or identifying operator fields.
 
-## Maintenance boundary
+`npm run check`, the repository-base production build, the Pages-base build,
+artifact allow-list, HTTP smoke, route checks, responsive browser checks, and
+console review are required release evidence. ECharts `5.6.0` remains
+unchanged under the accepted review boundary through `2026-12-04`.
 
-The manual Pages workflow remains the controlled deployment path. Re-run the
-existing checks before a future release change, and revisit the accepted
-`echarts@5.6.0` risk by 2026-12-04. This status does not authorize a
-dependency update, redesign, data change, automatic push, or automatic
-deployment.
+## Sanitized boundary
+
+The candidate excludes raw workbooks, DuckDB/WAL files, internal reports,
+private reference files, source-preparation modules, secrets, personal paths,
+34 audited screenshots, three unused icon sizes, and generated `dist/` output.
+The exact public data hashes and source notices are in
+[`ATTRIBUTION.md`](ATTRIBUTION.md). The project/public-release distinction is
+in [`README.md`](README.md).
+
+No Git history was rewritten, the original project remote was not changed, and
+no remote action or deployment was performed in Batch 46.
