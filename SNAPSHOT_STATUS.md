@@ -1,4 +1,4 @@
-# Snapshot status — Batch 48
+# Snapshot status — Batch 49
 
 Date: 2026-11-10
 
@@ -6,7 +6,7 @@ Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED; BROWSER_QA_U
 
 This independent candidate contains the six approved numbered reports and the
 unnumbered Data Quality & Methodology section. It is locally validated but has
-not been pushed, uploaded, dispatched, deployed, or published by Batch 48.
+not been pushed, uploaded, dispatched, deployed, or published by Batch 49.
 
 Batch 48 applies a presentation-only mobile readability correction to Report
 01: Power Band Distribution and Equipment Status use compact `k` value-axis
@@ -20,6 +20,12 @@ Report 07 scopes operator choices to the selected state and clears an
 incompatible state/operator selection before rendering the distribution chart.
 Prepared KPI values, aggregation rules, dependencies, and privacy fields are
 unchanged.
+
+Batch 49 applies a presentation-only mobile readability correction to Report
+05’s BEV Penetration Change chart: fewer `pp` ticks, overlap suppression, and
+adjusted chart margins at widths up to 520px. All 16 state bars, exact
+tooltip/bar labels, zero/negative-aware axis bounds, KPI values, prepared data,
+aggregation rules, dependencies, and interactions remain unchanged.
 
 ## Public baseline
 
@@ -37,7 +43,7 @@ That public baseline exposes the earlier four routes:
 - `#urban-rural`
 - `#fleet-charging`
 
-The Batch 47 candidate additionally contains `#ev-adoption`, `#operators`,
+The Batch 49 candidate additionally contains `#ev-adoption`, `#operators`,
 and `#quality`; those candidate routes are not claimed as live until a future
 owner-approved push, Pages workflow run, and public verification.
 
@@ -76,4 +82,4 @@ The exact public data hashes and source notices are in
 in [`README.md`](README.md).
 
 No Git history was rewritten, the original project remote was not changed, and
-no remote action or deployment was performed in Batch 48.
+no remote action or deployment was performed in Batch 49.

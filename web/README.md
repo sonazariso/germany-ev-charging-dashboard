@@ -1,15 +1,21 @@
-# Germany EV Charging Analytics — web dashboard
+# Germany EV Charging Analytics — Batch 49 web dashboard
 
-This is the Batch 48 mobile-readability update to the Report 01 frontend. The
-Power Band Distribution and Equipment Status charts use local responsive
-ECharts options at widths up to 520px: compact `k` value-axis labels, fewer
-ticks, overlap suppression, and adjusted chart margins. Exact tooltip/data
-labels, zero baselines, source data, KPI values, and interactions are
-unchanged. Browser visual QA for the requested widths was unavailable in this
-session.
+This is the Batch 49 mobile-readability update to the Report 05 frontend. The
+BEV Penetration Change chart uses a local responsive ECharts option at widths
+up to 520px: fewer percentage-point ticks, overlap suppression, and adjusted
+chart margins. The `pp` unit, exact tooltip/bar labels, all 16 states, and
+interactions are unchanged. Browser and Console visual QA for the requested
+widths was unavailable in this session.
+
+The preceding Batch 48 update to the Report 01 frontend keeps the Power Band
+Distribution and Equipment Status charts on local responsive ECharts options
+with compact `k` value-axis labels, fewer ticks, overlap suppression, and
+adjusted mobile grid margins. Exact tooltip/data labels, zero baselines,
+source data, KPI values, and interactions remain unchanged. Browser visual QA
+for the requested widths was unavailable in that local pass.
 
 This directory contains the static React/TypeScript/Vite dashboard for the
-Batch 47 QA-corrected sanitized release candidate.
+Batch 49 QA-corrected sanitized release candidate.
 
 ## Routes
 

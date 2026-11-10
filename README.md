@@ -1,4 +1,4 @@
-# Germany EV Charging Analytics — Batch 47 release candidate
+# Germany EV Charging Analytics — Batch 49 release candidate
 
 An interactive, descriptive dashboard for Germany’s published charging
 register and registered electric-vehicle stock.
@@ -15,6 +15,13 @@ the Power Band Distribution and Equipment Status charts use compact `k` axis
 labels, fewer ticks, overlap suppression, and adjusted mobile grid margins at
 widths up to 520px. Exact tooltips/data labels, zero baselines, KPI values,
 source data, and interactions remain unchanged. Browser visual QA was
+unavailable in this local pass and is not claimed.
+
+Batch 49 adds a presentation-only mobile readability correction to Report 05’s
+BEV Penetration Change chart: fewer percentage-point ticks, overlap suppression,
+and adjusted mobile grid margins at widths up to 520px. The `pp` unit, exact
+tooltips/bar labels, all 16 state bars, zero/negative-aware axis bounds, KPI
+values, source data, and interactions remain unchanged. Browser/Console QA was
 unavailable in this local pass and is not claimed.
 
 **Public baseline:** [repository](https://github.com/sonazariso/germany-ev-charging-dashboard)
@@ -160,7 +167,7 @@ branding retain their separate terms; MIT does not expand those rights. See
 [`ATTRIBUTION.md`](ATTRIBUTION.md) for BNetzA CC BY 4.0, KBA and BBSR
 DL-DE/by-2.0, GeoJSON Unlicense, derived-data notices, and branding evidence.
 
-The public baseline and the local Batch 47 candidate are deliberately
+The public baseline and the local Batch 49 candidate are deliberately
 different release states: the earlier public commit remains available at the
 links above, while this candidate is prepared for a future owner-approved
-publication step. No push or deployment was performed for Batch 47.
+publication step. No push or deployment was performed for Batch 49.
