@@ -10,6 +10,13 @@ and the Report 07 incompatible-filter correction. The
 public GitHub Pages baseline remains the earlier four-report release until a
 future owner-approved push and deployment.
 
+Batch 48 adds a presentation-only mobile readability correction to Report 01:
+the Power Band Distribution and Equipment Status charts use compact `k` axis
+labels, fewer ticks, overlap suppression, and adjusted mobile grid margins at
+widths up to 520px. Exact tooltips/data labels, zero baselines, KPI values,
+source data, and interactions remain unchanged. Browser visual QA was
+unavailable in this local pass and is not claimed.
+
 **Public baseline:** [repository](https://github.com/sonazariso/germany-ev-charging-dashboard)
 · [dashboard](https://sonazariso.github.io/germany-ev-charging-dashboard/)
 

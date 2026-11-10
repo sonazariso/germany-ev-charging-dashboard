@@ -1,14 +1,19 @@
-# Snapshot status — Batch 47
+# Snapshot status — Batch 48
 
-Date: 2026-11-09
+Date: 2026-11-10
 
-Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED**.
+Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED; BROWSER_QA_UNVERIFIED**.
 
 This independent candidate contains the six approved numbered reports and the
 unnumbered Data Quality & Methodology section. It is locally validated but has
-not been pushed, uploaded, dispatched, deployed, or published by Batch 47.
+not been pushed, uploaded, dispatched, deployed, or published by Batch 48.
 
-Batch 47 applies two presentation-only corrections to the candidate source:
+Batch 48 applies a presentation-only mobile readability correction to Report
+01: Power Band Distribution and Equipment Status use compact `k` value-axis
+labels, reduced tick density, overlap suppression, and adjusted chart margins
+at widths up to 520px. Exact tooltip/data labels, zero baselines, source data,
+KPI values, and interactions are unchanged. Batch 47 applies two earlier
+presentation-only corrections to the candidate source:
 Report 05 now keeps interval labels synchronized with the selected period and
 uses zero as the lower growth-ranking bound when all values are nonnegative;
 Report 07 scopes operator choices to the selected state and clears an
@@ -71,4 +76,4 @@ The exact public data hashes and source notices are in
 in [`README.md`](README.md).
 
 No Git history was rewritten, the original project remote was not changed, and
-no remote action or deployment was performed in Batch 46.
+no remote action or deployment was performed in Batch 48.
