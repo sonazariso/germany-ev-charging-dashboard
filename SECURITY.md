@@ -20,3 +20,12 @@ rewriting history. Do not disclose the sensitive value in an issue or report.
 This repository has no public security contact configured yet. Until one is
 added, use the project owner’s private channel rather than a public issue for
 potentially sensitive findings.
+
+## Release-candidate dependency notice
+
+During Batch 51 validation on 2026-11-11, `npm audit` reported one moderate
+XSS advisory affecting the runtime dependency `echarts@5.6.0`. The candidate
+retains ECharts `5.6.0` under the approved compatibility boundary; npm’s
+suggested fix upgrades to `6.1.0` and is a breaking change. No dependency
+upgrade was made in this release candidate. Reassess this advisory before
+deployment.

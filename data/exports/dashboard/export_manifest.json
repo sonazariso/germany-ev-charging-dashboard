@@ -73,5 +73,5 @@
     }
   ],
   "validation_status": "PASS",
-  "scope_note": "Sanitized dashboard-only manifest for the Batch 46 release candidate. Raw workbooks, DuckDB objects, private source paths, internal reports, and repository-history provenance are intentionally omitted."
+  "scope_note": "Sanitized dashboard-only manifest for the Batch 51 release candidate. Raw workbooks, DuckDB objects, private source paths, internal reports, and repository-history provenance are intentionally omitted."
 }

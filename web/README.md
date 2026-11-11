@@ -5,10 +5,10 @@ Comparison window, and ranking Metric selectors. Their wrapped labels,
 selected values, handlers, reset behavior, layout, charts, KPIs, prepared data,
 and privacy boundary remain unchanged. The dependency-free Report 05 contract
 checks the exact pairs and uniqueness. Candidate checks/builds, the Pages-base
-build, artifact/privacy/reconciliation/HTTP validation passed. Browser/Console
-QA is unavailable and remains unverified; the browser-level `new-tab-page`
-navigation warning is out of scope. Release remains `NO-GO` pending owner
-browser QA and approval.
+build, artifact/privacy/reconciliation/HTTP validation passed. The latest
+browser visual QA was approved by the owner; the browser-level `new-tab-page`
+navigation warning is out of scope. Publication remains pending explicit push
+approval.
 
 The preceding Batch 50 mobile-readability update to the Report 05 frontend
 uses local responsive ECharts options for the State Growth Ranking and BEV

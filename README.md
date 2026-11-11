@@ -3,12 +3,12 @@
 An interactive, descriptive dashboard for Germany’s published charging
 register and registered electric-vehicle stock.
 
-**Local candidate status:** all six approved reports plus the unnumbered Data
-Quality & Methodology section are implemented and validated locally. Batch 47
-also applies the validated Report 05 interval/axis presentation corrections
-and the Report 07 incompatible-filter correction. The
-public GitHub Pages baseline remains the earlier four-report release until a
-future owner-approved push and deployment.
+**Local candidate status:** all seven approved dashboard views are implemented
+and validated locally: six numbered reports plus the unnumbered Data Quality &
+Methodology view. Batch 47 also applies the validated Report 05 interval/axis
+presentation corrections and the Report 07 incompatible-filter correction.
+The public GitHub Pages baseline remains the earlier four-route release until
+a future owner-approved push and deployment.
 
 Batch 51 adds stable unique `id` and `name` attributes to Report 05’s existing
 State, Comparison window, and ranking Metric selectors. Their wrapped visible
@@ -16,9 +16,9 @@ labels, selected values, handlers, reset behavior, layout, charts, KPIs, data
 contracts, and privacy boundary remain unchanged. The dependency-free Report
 05 contract checks all three exact pairs and uniqueness. Candidate checks,
 builds, Pages-base build, artifact/privacy/reconciliation/HTTP validation
-passed. Browser/Console QA is unavailable and remains unverified; the
-browser-level `new-tab-page` navigation warning is out of scope. Release
-remains `NO-GO` pending owner browser QA and approval.
+passed. The latest browser visual QA was approved by the owner; the
+browser-level `new-tab-page` navigation warning remains out of scope. Release
+preparation is complete locally and remains pending explicit push approval.
 
 Batch 48 adds a presentation-only mobile readability correction to Report 01:
 the Power Band Distribution and Equipment Status charts use compact `k` axis
@@ -35,8 +35,9 @@ sparse ticks, overlap suppression, and narrower grid margins through chart
 widths of 520px and 360px. Zero/negative-aware bounds, exact tooltips/bar
 labels, all 16 state bars, KPI values, source data, and interactions remain
 unchanged. Candidate checks/builds, the Pages-base build, artifact/privacy/HTTP
-validation, and KPI reconciliation passed. Browser/Console QA remains pending;
-no visual PASS is claimed.
+validation, and KPI reconciliation passed. The latest browser visual QA was
+approved by the owner; this local release-preparation pass does not claim a
+new browser session.
 
 **Public baseline:** [repository](https://github.com/sonazariso/germany-ev-charging-dashboard)
 · [dashboard](https://sonazariso.github.io/germany-ev-charging-dashboard/)
@@ -56,7 +57,7 @@ DuckDB, raw workbooks, or an external API.
 
 ## Reports and routes
 
-The six numbered reports are:
+The seven approved dashboard views are:
 
 | Report | Hash route | Scope |
 | --- | --- | --- |
@@ -66,10 +67,10 @@ The six numbered reports are:
 | EV Fleet & Charging Regional Distribution | `#fleet-charging` | 16-state registered BEV and charging-point distributions with descriptive share differences. |
 | Regional EV Adoption Dynamics | `#ev-adoption` | KBA BEV/PHEV registered-stock changes for January, April, and July 2026. |
 | Charging Operator Landscape | `#operators` | Privacy-screened operator-label/state aggregates from the published BNetzA register. |
+| Data Quality & Methodology | `#quality` | Source dates, reconciliations, KPI definitions, privacy boundaries, and methodological limitations. |
 
-`#quality` is an unnumbered **Data Quality & Methodology** section. It records
-source dates, reconciliation checks, KPI definitions, privacy boundaries and
-limitations; it does not create a new report or KPI.
+The six numbered reports are the first six rows; `#quality` is an unnumbered
+dashboard view and does not create a new report or KPI.
 
 ## Official sources and dates
 

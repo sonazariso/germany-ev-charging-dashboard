@@ -2,11 +2,12 @@
 
 Date: 2026-11-11
 
-Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED; BROWSER_QA_UNVERIFIED; RELEASE_NO_GO**.
+Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED; OWNER_BROWSER_QA_APPROVED; PUSH_PENDING_OWNER_APPROVAL**.
 
-This independent candidate contains the six approved numbered reports and the
-unnumbered Data Quality & Methodology section. It is locally validated but has
-not been pushed, uploaded, dispatched, deployed, or published by Batch 51.
+This independent candidate contains all seven approved dashboard views: six
+numbered reports and the unnumbered Data Quality & Methodology view. It is
+locally validated but has not been pushed, uploaded, dispatched, deployed, or
+published by Batch 51.
 
 Batch 48 applies a presentation-only mobile readability correction to Report
 01: Power Band Distribution and Equipment Status use compact `k` value-axis
@@ -30,7 +31,8 @@ chart widths of 520px and 360px. All 16 state bars, exact tooltip/bar labels,
 zero/negative-aware axis bounds, KPI values, prepared data, aggregation rules,
 dependencies, and interactions remain unchanged. Candidate checks/builds,
 Pages-base build, artifact/privacy/HTTP validation, and KPI reconciliation
-passed. Browser/Console QA remains unverified and is not claimed.
+passed. The latest browser visual QA was approved by the owner; this status
+does not claim a new browser session or deployment.
 
 Batch 51 adds stable unique `id` and `name` attributes to Report 05’s existing
 State, Comparison window, and ranking Metric selectors. Their wrapped labels,
@@ -38,8 +40,9 @@ values, handlers, reset behavior, layout, charts, KPIs, prepared data,
 dependencies, and privacy fields remain unchanged. The source-level Report 05
 contract checks all three exact pairs and uniqueness without adding a DOM-test
 dependency. Candidate checks/builds, Pages-base build, artifact/privacy/
-reconciliation/HTTP validation passed. Browser/Console QA remains unverified;
-the browser-level `new-tab-page` navigation warning is out of scope.
+reconciliation/HTTP validation passed. The latest browser visual QA was
+approved by the owner; the browser-level `new-tab-page` navigation warning is
+out of scope.
 
 ## Public baseline
 
@@ -50,7 +53,7 @@ canonical baseline dashboard at
 baseline commit is `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`, and the recorded
 successful workflow is [Actions run 42016860923](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923).
 
-That public baseline exposes the earlier four routes:
+That verified public baseline currently exposes four routes:
 
 - `#national`
 - `#geographic`
@@ -58,15 +61,15 @@ That public baseline exposes the earlier four routes:
 - `#fleet-charging`
 
 The Batch 51 candidate additionally contains `#ev-adoption`, `#operators`,
-and `#quality`; those candidate routes are not claimed as live until a future
+and `#quality`; those three routes are not claimed as live until a future
 owner-approved push, Pages workflow run, and public verification.
 
 ## Candidate scope
 
-- Six reports: National Summary, Geographic View, Urban vs. Rural Charging
-  Infrastructure, EV Fleet & Charging Regional Distribution, Regional EV
-  Adoption Dynamics, and Charging Operator Landscape.
-- One unnumbered Data Quality & Methodology section.
+- Seven dashboard views: National Summary, Geographic View, Urban vs. Rural
+  Charging Infrastructure, EV Fleet & Charging Regional Distribution, Regional
+  EV Adoption Dynamics, Charging Operator Landscape, and Data Quality &
+  Methodology.
 - The existing design, navigation, four approved runtime branding files,
   local 16-state map, ECharts `5.6.0`, and GitHub Pages base path are retained.
 - Reports 06 and 08 are absent.
@@ -85,6 +88,8 @@ individual or uncertain labels or identifying operator fields.
 artifact allow-list, HTTP smoke, route checks, responsive browser checks, and
 console review are required release evidence. ECharts `5.6.0` remains
 unchanged under the accepted review boundary through `2026-12-04`.
+`npm audit` reports one moderate XSS advisory for that runtime dependency; the
+suggested `6.1.0` upgrade is breaking and was not included in this candidate.
 
 ## Sanitized boundary
 

@@ -623,7 +623,7 @@ const sourceFiles = [
 const dashboard = {
   meta: {
     exportVersion: manifest.export_version,
-    preparationVersion: 'batch46-sanitized-public-release-2026-11-09-v1',
+    preparationVersion: 'batch51-sanitized-public-release-2026-11-11-v1',
     sourceFiles,
     sourceDates: {
       bnetza: '2026-09-30',

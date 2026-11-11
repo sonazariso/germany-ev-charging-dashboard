@@ -3,10 +3,10 @@
 ## Release-state distinction
 
 The public repository and Pages site linked below are the earlier verified
-four-report baseline. This local repository is the Batch 46 sanitized release
-candidate prepared from the approved local implementation. The six reports,
-district drill-down, and unnumbered quality section in this candidate have not
-been pushed or deployed by Batch 46.
+four-route baseline. This local repository is the Batch 51 sanitized release
+candidate prepared from the approved local implementation. The six numbered
+reports, Data Quality & Methodology view, and district drill-down in this
+candidate have not been pushed or deployed by Batch 51.
 
 - Repository baseline: [sonazariso/germany-ev-charging-dashboard](https://github.com/sonazariso/germany-ev-charging-dashboard)
 - Dashboard baseline: [sonazariso.github.io/germany-ev-charging-dashboard](https://sonazariso.github.io/germany-ev-charging-dashboard/)
@@ -146,8 +146,8 @@ inventory reproducible.
 | `data/exports/dashboard/operator_charging_2026_09_30.csv` | 7,139 × 8 | `5d3e790445bd708d2e24f8dce2aefb0f90a72dda5a6a0c807f1f5695996ef693` |
 | `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv` | 4 × 5 | `95df11bca202a77ff4fc0928f6d2588c5f5bf821837ae976a7fb75d9a437016` |
 | `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv` | 2 × 5 | `35c58ab18e1c7e1e04c3893bf22f75633f26a6b186f48c9deb589f29eae1a0ff` |
-| `data/exports/dashboard/export_manifest.json` | sanitized manifest | `9f2bb7541fe4a9387fb1ead25de27b7de94592accad9bcd5a5ab7fab2b1390c8` |
-| `web/public/data/dashboard.json` | runtime aggregate | `69b7051c626052e2c446a0811d4ccd5914741b48776d7391fb38a6b2a02d8317` |
+| `data/exports/dashboard/export_manifest.json` | sanitized manifest | `f6fdf422522acb7a84a348881098eef585c15de09ce039610dfc6e281307118a` |
+| `web/public/data/dashboard.json` | runtime aggregate | `c971e5177a898120abfaed996295be1c69fcf1e481353526b9fceba7e93d6528` |
 | `web/public/data/germany-states.geo.json` | 16 features | `9d5f5b14b48e262d2ce916cf7ab249f1342196e4dd0fde55a0af6132f995a54f` |
 | `web/public/data/geo-attribution.md` | geometry notice | `ff27c4fc0fd13fd48e06671ec08bb3d9fe7afdaf7ce8c8e192a324b33495a614` |
 
