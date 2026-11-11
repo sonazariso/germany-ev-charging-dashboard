@@ -1,8 +1,18 @@
-# Germany EV Charging Analytics — Batch 50 web dashboard
+# Germany EV Charging Analytics — Batch 51 web dashboard
 
-This is the Batch 50 mobile-readability update to the Report 05 frontend. The
-State Growth Ranking and BEV Penetration Change charts use local responsive
-ECharts options through chart widths of 520px and 360px: explicit rounded
+Batch 51 adds stable unique `id` and `name` attributes to the Report 05 State,
+Comparison window, and ranking Metric selectors. Their wrapped labels,
+selected values, handlers, reset behavior, layout, charts, KPIs, prepared data,
+and privacy boundary remain unchanged. The dependency-free Report 05 contract
+checks the exact pairs and uniqueness. Candidate checks/builds, the Pages-base
+build, artifact/privacy/reconciliation/HTTP validation passed. Browser/Console
+QA is unavailable and remains unverified; the browser-level `new-tab-page`
+navigation warning is out of scope. Release remains `NO-GO` pending owner
+browser QA and approval.
+
+The preceding Batch 50 mobile-readability update to the Report 05 frontend
+uses local responsive ECharts options for the State Growth Ranking and BEV
+Penetration Change charts through chart widths of 520px and 360px: explicit rounded
 value-axis intervals, compact count/`pp` labels, sparse ticks, overlap
 suppression, and adjusted chart margins. Zero/negative-aware bounds, exact
 tooltip/bar labels, all 16 states, and interactions are unchanged. Candidate
@@ -18,7 +28,7 @@ source data, KPI values, and interactions remain unchanged. Browser visual QA
 for the requested widths was unavailable in that local pass.
 
 This directory contains the static React/TypeScript/Vite dashboard for the
-Batch 50 QA-corrected sanitized release candidate.
+Batch 51 QA-corrected sanitized release candidate.
 
 ## Routes
 

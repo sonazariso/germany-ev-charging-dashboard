@@ -1,4 +1,4 @@
-# Germany EV Charging Analytics — Batch 50 release candidate
+# Germany EV Charging Analytics — Batch 51 release candidate
 
 An interactive, descriptive dashboard for Germany’s published charging
 register and registered electric-vehicle stock.
@@ -9,6 +9,16 @@ also applies the validated Report 05 interval/axis presentation corrections
 and the Report 07 incompatible-filter correction. The
 public GitHub Pages baseline remains the earlier four-report release until a
 future owner-approved push and deployment.
+
+Batch 51 adds stable unique `id` and `name` attributes to Report 05’s existing
+State, Comparison window, and ranking Metric selectors. Their wrapped visible
+labels, selected values, handlers, reset behavior, layout, charts, KPIs, data
+contracts, and privacy boundary remain unchanged. The dependency-free Report
+05 contract checks all three exact pairs and uniqueness. Candidate checks,
+builds, Pages-base build, artifact/privacy/reconciliation/HTTP validation
+passed. Browser/Console QA is unavailable and remains unverified; the
+browser-level `new-tab-page` navigation warning is out of scope. Release
+remains `NO-GO` pending owner browser QA and approval.
 
 Batch 48 adds a presentation-only mobile readability correction to Report 01:
 the Power Band Distribution and Equipment Status charts use compact `k` axis
@@ -171,7 +181,7 @@ branding retain their separate terms; MIT does not expand those rights. See
 [`ATTRIBUTION.md`](ATTRIBUTION.md) for BNetzA CC BY 4.0, KBA and BBSR
 DL-DE/by-2.0, GeoJSON Unlicense, derived-data notices, and branding evidence.
 
-The public baseline and the local Batch 49 candidate are deliberately
+The public baseline and the local Batch 51 candidate are deliberately
 different release states: the earlier public commit remains available at the
 links above, while this candidate is prepared for a future owner-approved
-publication step. No push or deployment was performed for Batch 49.
+publication step. No push or deployment was performed for Batch 51.

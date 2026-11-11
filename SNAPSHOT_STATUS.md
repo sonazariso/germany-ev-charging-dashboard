@@ -1,12 +1,12 @@
-# Snapshot status — Batch 50
+# Snapshot status — Batch 51
 
 Date: 2026-11-11
 
-Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED; BROWSER_QA_UNVERIFIED**.
+Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED; BROWSER_QA_UNVERIFIED; RELEASE_NO_GO**.
 
 This independent candidate contains the six approved numbered reports and the
 unnumbered Data Quality & Methodology section. It is locally validated but has
-not been pushed, uploaded, dispatched, deployed, or published by Batch 50.
+not been pushed, uploaded, dispatched, deployed, or published by Batch 51.
 
 Batch 48 applies a presentation-only mobile readability correction to Report
 01: Power Band Distribution and Equipment Status use compact `k` value-axis
@@ -32,6 +32,15 @@ dependencies, and interactions remain unchanged. Candidate checks/builds,
 Pages-base build, artifact/privacy/HTTP validation, and KPI reconciliation
 passed. Browser/Console QA remains unverified and is not claimed.
 
+Batch 51 adds stable unique `id` and `name` attributes to Report 05’s existing
+State, Comparison window, and ranking Metric selectors. Their wrapped labels,
+values, handlers, reset behavior, layout, charts, KPIs, prepared data,
+dependencies, and privacy fields remain unchanged. The source-level Report 05
+contract checks all three exact pairs and uniqueness without adding a DOM-test
+dependency. Candidate checks/builds, Pages-base build, artifact/privacy/
+reconciliation/HTTP validation passed. Browser/Console QA remains unverified;
+the browser-level `new-tab-page` navigation warning is out of scope.
+
 ## Public baseline
 
 The existing public repository is
@@ -48,7 +57,7 @@ That public baseline exposes the earlier four routes:
 - `#urban-rural`
 - `#fleet-charging`
 
-The Batch 49 candidate additionally contains `#ev-adoption`, `#operators`,
+The Batch 51 candidate additionally contains `#ev-adoption`, `#operators`,
 and `#quality`; those candidate routes are not claimed as live until a future
 owner-approved push, Pages workflow run, and public verification.
 
@@ -87,4 +96,4 @@ The exact public data hashes and source notices are in
 in [`README.md`](README.md).
 
 No Git history was rewritten, the original project remote was not changed, and
-no remote action or deployment was performed in Batch 49.
+no remote action or deployment was performed in Batch 51.
