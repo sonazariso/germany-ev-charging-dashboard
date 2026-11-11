@@ -1,4 +1,4 @@
-# Germany EV Charging Analytics — Batch 49 release candidate
+# Germany EV Charging Analytics — Batch 50 release candidate
 
 An interactive, descriptive dashboard for Germany’s published charging
 register and registered electric-vehicle stock.
@@ -17,12 +17,16 @@ widths up to 520px. Exact tooltips/data labels, zero baselines, KPI values,
 source data, and interactions remain unchanged. Browser visual QA was
 unavailable in this local pass and is not claimed.
 
-Batch 49 adds a presentation-only mobile readability correction to Report 05’s
-BEV Penetration Change chart: fewer percentage-point ticks, overlap suppression,
-and adjusted mobile grid margins at widths up to 520px. The `pp` unit, exact
-tooltips/bar labels, all 16 state bars, zero/negative-aware axis bounds, KPI
-values, source data, and interactions remain unchanged. Browser/Console QA was
-unavailable in this local pass and is not claimed.
+Batch 49 added a presentation-only mobile readability correction to Report 05’s
+BEV Penetration Change chart. Batch 50 extends the approved correction to both
+that chart and State Growth Ranking: mobile options now use explicit rounded
+value-axis intervals from the displayed range, compact count/`pp` labels,
+sparse ticks, overlap suppression, and narrower grid margins through chart
+widths of 520px and 360px. Zero/negative-aware bounds, exact tooltips/bar
+labels, all 16 state bars, KPI values, source data, and interactions remain
+unchanged. Candidate checks/builds, the Pages-base build, artifact/privacy/HTTP
+validation, and KPI reconciliation passed. Browser/Console QA remains pending;
+no visual PASS is claimed.
 
 **Public baseline:** [repository](https://github.com/sonazariso/germany-ev-charging-dashboard)
 · [dashboard](https://sonazariso.github.io/germany-ev-charging-dashboard/)

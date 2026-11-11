@@ -1,12 +1,12 @@
-# Snapshot status — Batch 49
+# Snapshot status — Batch 50
 
-Date: 2026-11-10
+Date: 2026-11-11
 
 Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED; BROWSER_QA_UNVERIFIED**.
 
 This independent candidate contains the six approved numbered reports and the
 unnumbered Data Quality & Methodology section. It is locally validated but has
-not been pushed, uploaded, dispatched, deployed, or published by Batch 49.
+not been pushed, uploaded, dispatched, deployed, or published by Batch 50.
 
 Batch 48 applies a presentation-only mobile readability correction to Report
 01: Power Band Distribution and Equipment Status use compact `k` value-axis
@@ -21,11 +21,16 @@ incompatible state/operator selection before rendering the distribution chart.
 Prepared KPI values, aggregation rules, dependencies, and privacy fields are
 unchanged.
 
-Batch 49 applies a presentation-only mobile readability correction to Report
-05’s BEV Penetration Change chart: fewer `pp` ticks, overlap suppression, and
-adjusted chart margins at widths up to 520px. All 16 state bars, exact
-tooltip/bar labels, zero/negative-aware axis bounds, KPI values, prepared data,
-aggregation rules, dependencies, and interactions remain unchanged.
+Batch 49 applied a presentation-only mobile readability correction to Report
+05’s BEV Penetration Change chart. Batch 50 applies the approved correction to
+both `State Growth Ranking` and `BEV Penetration Change`: explicit rounded
+mobile `min`/`max`/`interval` values from the displayed range, compact count/`pp`
+labels, sparse ticks, overlap suppression, and adjusted chart margins through
+chart widths of 520px and 360px. All 16 state bars, exact tooltip/bar labels,
+zero/negative-aware axis bounds, KPI values, prepared data, aggregation rules,
+dependencies, and interactions remain unchanged. Candidate checks/builds,
+Pages-base build, artifact/privacy/HTTP validation, and KPI reconciliation
+passed. Browser/Console QA remains unverified and is not claimed.
 
 ## Public baseline
 
