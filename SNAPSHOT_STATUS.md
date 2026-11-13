@@ -1,104 +1,50 @@
-# Snapshot status — Batch 51
+# Public snapshot and release status
 
-Date: 2026-11-11
+**Status as checked on 13 November 2026:** The GitHub Pages workflow completed **successfully** for the seven-view Batch 51 source commit. The earlier documents claiming that Batch 51 was *still pending publication* described a local pre-release state and are superseded by the GitHub Actions record below. No new source snapshots or dashboard code changes are implied by this documentation revision.
 
-Result: **LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED; OWNER_BROWSER_QA_APPROVED; PUSH_PENDING_OWNER_APPROVAL**.
+## Current published source and deployment evidence
 
-This independent candidate contains all seven approved dashboard views: six
-numbered reports and the unnumbered Data Quality & Methodology view. It is
-locally validated but has not been pushed, uploaded, dispatched, deployed, or
-published by Batch 51.
+- Public repository: https://github.com/sonazariso/germany-ev-charging-dashboard
+- GitHub Pages site: https://sonazariso.github.io/germany-ev-charging-dashboard/
+- Published source commit: `c949a46e931b017fb8024ab6329031c3c357da09`
+- Completed GitHub Actions workflow: [Publish EV dashboard to GitHub Pages — run 43405845265](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/43405845265), created 2026-11-13, **conclusion: success**
+- Completed deployment steps: installation, deterministic source contract checks, production build, static artifact allow-list check, Pages artifact upload and `Deploy to Pages`
+- Browser confirmation: **not independently repeated as part of this documentation-only update**. Successful GitHub Pages deployment and an independently inspected live interactive site are different evidence types.
 
-Batch 48 applies a presentation-only mobile readability correction to Report
-01: Power Band Distribution and Equipment Status use compact `k` value-axis
-labels, reduced tick density, overlap suppression, and adjusted chart margins
-at widths up to 520px. Exact tooltip/data labels, zero baselines, source data,
-KPI values, and interactions are unchanged. Batch 47 applies two earlier
-presentation-only corrections to the candidate source:
-Report 05 now keeps interval labels synchronized with the selected period and
-uses zero as the lower growth-ranking bound when all values are nonnegative;
-Report 07 scopes operator choices to the selected state and clears an
-incompatible state/operator selection before rendering the distribution chart.
-Prepared KPI values, aggregation rules, dependencies, and privacy fields are
-unchanged.
+## Implemented routes in the deployed source
 
-Batch 49 applied a presentation-only mobile readability correction to Report
-05’s BEV Penetration Change chart. Batch 50 applies the approved correction to
-both `State Growth Ranking` and `BEV Penetration Change`: explicit rounded
-mobile `min`/`max`/`interval` values from the displayed range, compact count/`pp`
-labels, sparse ticks, overlap suppression, and adjusted chart margins through
-chart widths of 520px and 360px. All 16 state bars, exact tooltip/bar labels,
-zero/negative-aware axis bounds, KPI values, prepared data, aggregation rules,
-dependencies, and interactions remain unchanged. Candidate checks/builds,
-Pages-base build, artifact/privacy/HTTP validation, and KPI reconciliation
-passed. The latest browser visual QA was approved by the owner; this status
-does not claim a new browser session or deployment.
+| Route | View | Status |
+| --- | --- | --- |
+| `#national` | National Summary | Implemented |
+| `#geographic` | Geographic View with BBSR historical charging-only district drill-down | Implemented |
+| `#urban-rural` | Urban vs. Rural Charging Infrastructure | Implemented |
+| `#fleet-charging` | EV Fleet & Charging Regional Distribution | Implemented |
+| `#ev-adoption` | Regional EV Adoption Dynamics | Implemented |
+| `#operators` | Charging Operator Landscape (privacy-screened labels) | Implemented |
+| `#quality` | Data Quality & Methodology (unnumbered) | Implemented |
 
-Batch 51 adds stable unique `id` and `name` attributes to Report 05’s existing
-State, Comparison window, and ranking Metric selectors. Their wrapped labels,
-values, handlers, reset behavior, layout, charts, KPIs, prepared data,
-dependencies, and privacy fields remain unchanged. The source-level Report 05
-contract checks all three exact pairs and uniqueness without adding a DOM-test
-dependency. Candidate checks/builds, Pages-base build, artifact/privacy/
-reconciliation/HTTP validation passed. The latest browser visual QA was
-approved by the owner; the browser-level `new-tab-page` navigation warning is
-out of scope.
+Six numbered reports are implemented. Report numbers 06 and 08 are not included. The unnumbered methodology view is not a seventh numbered report.
 
-## Public baseline
+## Historical publication states
 
-The existing public repository is
-<https://github.com/sonazariso/germany-ev-charging-dashboard>, with the
-canonical baseline dashboard at
-<https://sonazariso.github.io/germany-ev-charging-dashboard/>. Its verified
-baseline commit is `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`, and the recorded
-successful workflow is [Actions run 42016860923](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923).
+| Date | Commit / workflow | Evidence |
+| --- | --- | --- |
+| 2026-11-05 | `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9` · [run 42016860923](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923) | Initial four-route GitHub Pages release was successful |
+| 2026-11-11 | `c949a46e931b017fb8024ab6329031c3c357da09` | Batch 51 candidate source committed; older docs still said deployment pending |
+| 2026-11-13 | [run 43405845265](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/43405845265) | The Batch 51 source was built and successfully deployed to GitHub Pages |
 
-That verified public baseline currently exposes four routes:
+## Source snapshot values and quality contract
 
-- `#national`
-- `#geographic`
-- `#urban-rural`
-- `#fleet-charging`
+- BNetzA `2026-09-30`: **117,662 equipment**, **211,253 populated point slots**, **9,215.4173 declared equipment nominal MW**, 156,155 normal (≤22 kW) and 55,098 fast (>22 kW) slots; 40,950 ≥150 kW and 6,950 ≥350 kW slots.
+- KBA FZ 27 stock dates: **2026-01-01**, **2026-04-01**, **2026-07-01**. The 16-state July BEV sum is **2,362,218**; the separate official national value is **2,365,047** including `Sonstige`.
+- BBSR geography stand: **2025-12-31**; **400 historical target units** derived from **401 current BNetzA source geographic components**; settlement-type use is **charging-only**.
+- Public operator extract: **7,139 rows**, **5,756 public label buckets**, with **12,867 equipment** and **19,936 point slots** withheld in the protective aggregated bucket.
+- Source and derived-file hashes and licenses: [`ATTRIBUTION.md`](ATTRIBUTION.md); CSV shapes/hashes: [`export_manifest.json`](data/exports/dashboard/export_manifest.json).
 
-The Batch 51 candidate additionally contains `#ev-adoption`, `#operators`,
-and `#quality`; those three routes are not claimed as live until a future
-owner-approved push, Pages workflow run, and public verification.
+## Scope boundary
 
-## Candidate scope
+This repository is a curated public **dashboard snapshot** and documentation of the full analytical journey. It includes sanitized aggregate CSVs, static frontend data, UI and verification scripts. It intentionally does **not** include raw official workbooks, full DuckDB database, original Python/SQL ingestion modules, local paths, internal research files or original working history. Documentation of the upstream stages is not the same as providing executable upstream source code.
 
-- Seven dashboard views: National Summary, Geographic View, Urban vs. Rural
-  Charging Infrastructure, EV Fleet & Charging Regional Distribution, Regional
-  EV Adoption Dynamics, Charging Operator Landscape, and Data Quality &
-  Methodology.
-- The existing design, navigation, four approved runtime branding files,
-  local 16-state map, ECharts `5.6.0`, and GitHub Pages base path are retained.
-- Reports 06 and 08 are absent.
+## Change-management note
 
-## Validation boundary
-
-The candidate’s deterministic preparation contract validates 117,662 equipment
-records, 211,253 charging-point slots, 156,155 normal points, 55,098 fast
-points, 48 Report 05 rows, 400 BBSR target units from 401 source components,
-33 national KBA observations, 7,139 privacy-safe operator rows, and 16 map
-features. The operator export retains the approved
-`Withheld individual operators` suppression bucket and does not expose
-individual or uncertain labels or identifying operator fields.
-
-`npm run check`, the repository-base production build, the Pages-base build,
-artifact allow-list, HTTP smoke, route checks, responsive browser checks, and
-console review are required release evidence. ECharts `5.6.0` remains
-unchanged under the accepted review boundary through `2026-12-04`.
-`npm audit` reports one moderate XSS advisory for that runtime dependency; the
-suggested `6.1.0` upgrade is breaking and was not included in this candidate.
-
-## Sanitized boundary
-
-The candidate excludes raw workbooks, DuckDB/WAL files, internal reports,
-private reference files, source-preparation modules, secrets, personal paths,
-34 audited screenshots, three unused icon sizes, and generated `dist/` output.
-The exact public data hashes and source notices are in
-[`ATTRIBUTION.md`](ATTRIBUTION.md). The project/public-release distinction is
-in [`README.md`](README.md).
-
-No Git history was rewritten, the original project remote was not changed, and
-no remote action or deployment was performed in Batch 51.
+This file records a **GitHub-verified** deployment result. The initial source had dated, pre-deployment candidate statements. It does not create new data, re-run the upstream analytics project, modify site content or dispatch a new deployment. A future dataset refresh or dashboard release should be separately reconciled and recorded with its own commit and workflow evidence.

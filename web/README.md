@@ -1,102 +1,52 @@
-# Germany EV Charging Analytics — Batch 51 web dashboard
+# Germany EV Charging Analytics — public web dashboard
 
-Batch 51 adds stable unique `id` and `name` attributes to the Report 05 State,
-Comparison window, and ranking Metric selectors. Their wrapped labels,
-selected values, handlers, reset behavior, layout, charts, KPIs, prepared data,
-and privacy boundary remain unchanged. The dependency-free Report 05 contract
-checks the exact pairs and uniqueness. Candidate checks/builds, the Pages-base
-build, artifact/privacy/reconciliation/HTTP validation passed. The latest
-browser visual QA was approved by the owner; the browser-level `new-tab-page`
-navigation warning is out of scope. Publication remains pending explicit push
-approval.
+[**Live site**](https://sonazariso.github.io/germany-ev-charging-dashboard/) · [**Portfolio documentation**](../README.md) · [**Release status**](../SNAPSHOT_STATUS.md)
 
-The preceding Batch 50 mobile-readability update to the Report 05 frontend
-uses local responsive ECharts options for the State Growth Ranking and BEV
-Penetration Change charts through chart widths of 520px and 360px: explicit rounded
-value-axis intervals, compact count/`pp` labels, sparse ticks, overlap
-suppression, and adjusted chart margins. Zero/negative-aware bounds, exact
-tooltip/bar labels, all 16 states, and interactions are unchanged. Candidate
-checks/builds, the Pages-base build, artifact/privacy/HTTP validation, and KPI
-reconciliation passed. Browser/Console visual QA for the requested widths is
-pending and not claimed.
+This directory contains the published sanitized **React + TypeScript + Vite + ECharts** application for the Germany EV Charging Analytics portfolio. It consumes approved aggregate CSV exports through a deterministic local preparation script and renders a static interactive dashboard. The browser makes no direct requests to the original official source workbooks, the upstream DuckDB database or any real-time charging service.
 
-The preceding Batch 48 update to the Report 01 frontend keeps the Power Band
-Distribution and Equipment Status charts on local responsive ECharts options
-with compact `k` value-axis labels, fewer ticks, overlap suppression, and
-adjusted mobile grid margins. Exact tooltip/data labels, zero baselines,
-source data, KPI values, and interactions remain unchanged. Browser visual QA
-for the requested widths was unavailable in that local pass.
+## Implemented views
 
-This directory contains the static React/TypeScript/Vite dashboard for the
-Batch 51 QA-corrected sanitized release candidate.
+| Route | View |
+| --- | --- |
+| `#national` | National Summary |
+| `#geographic` | Geographic View — state map and charging-only BBSR historical district detail |
+| `#urban-rural` | Urban vs. Rural Charging Infrastructure |
+| `#fleet-charging` | EV Fleet & Charging Regional Distribution |
+| `#ev-adoption` | Regional EV Adoption Dynamics |
+| `#operators` | Charging Operator Landscape (privacy-screened) |
+| `#quality` | Data Quality & Methodology (unnumbered view) |
 
-## Routes
+Six numbered reports and one unnumbered methodology view are implemented. Reports 06 and 08 are not implemented.
 
-- `#national` — National Summary
-- `#geographic` — Geographic View with charging-only historical district detail
-- `#urban-rural` — Urban vs. Rural Charging Infrastructure
-- `#fleet-charging` — EV Fleet & Charging Regional Distribution
-- `#ev-adoption` — Regional EV Adoption Dynamics
-- `#operators` — privacy-safe Charging Operator Landscape
-- `#quality` — unnumbered Data Quality & Methodology appendix
-
-Reports 06 and 08 are not implemented.
-
-The Batch 47 QA correction keeps Report 05 interval labels synchronized with
-the selected period, uses a zero lower bound for all-nonnegative growth
-rankings, and prevents incompatible Report 07 state/operator selections from
-producing an empty state chart. It does not change prepared KPI values or the
-privacy contract.
-
-## Run and validate
+## Local run
 
 ```bash
 npm ci
+npm run check
 npm run dev
 ```
 
-To rebuild and validate the browser contract:
+Validate and build production artifacts:
 
 ```bash
 npm run prepare:data
 npm run check
-npm run build
+VITE_BASE_PATH=/germany-ev-charging-dashboard/ npm run build
 npm run preview
 ```
 
-For the GitHub Pages project path:
+The `check` command validates the deterministic CSV-to-JSON preparation, Report 04/05/07 contracts and TypeScript source. The preparation step reads the committed sanitized files under `../data/exports/dashboard/`, validates their manifest shapes/hashes, reference dates, expected states, duplicate keys, national/state and historical 400/401 BBSR reconciliation, operator privacy fields and map-feature membership, then writes `public/data/dashboard.json`.
 
-```bash
-VITE_BASE_PATH=/germany-ev-charging-dashboard/ npm run build
-```
+## Design and data contracts
 
-The check runs deterministic data preparation, the Report 04 contract test,
-the Report 05 contract test, the Report 07 privacy/reconciliation test, and
-TypeScript validation. The browser uses only `public/data/dashboard.json` and
-the local 16-state GeoJSON.
+The dashboard uses a static local 16-state GeoJSON asset. Equipment and point-slot counts are separate source grains; power bands use each point's maximum declared power. KBA stock is registered stock (not sales); the fixed July KBA / September BNetzA comparison is explicitly non-contemporaneous and cannot establish infrastructure adequacy. Historical BBSR classification is **charging-only**. Individual or uncertain operator names are withheld in the public export. The frontend preserves exact values in tooltips, source dates and explanatory methodology notes.
 
-## Approved public inputs
+Details: [source and model](../docs/02-data-sources-and-model.md), [KPI definitions](../docs/03-data-quality-and-kpis.md), [user guide](../docs/05-dashboard-guide.md), [source licenses](../ATTRIBUTION.md).
 
-The preparation script reads only the sanitized aggregate CSV contracts in the
-repository’s dashboard export directory and the local map asset. It validates
-their hashes, shapes, dates, expected states, duplicate keys, national/state
-reconciliations, BBSR 400/401 relationship, Report 05 48-row state/date
-contract, and Report 07 privacy fields before writing the runtime JSON.
+## GitHub Pages deployment
 
-The operator contract has one row per public operator bucket × federal state ×
-BNetzA date. Individual and uncertain labels are grouped as `Withheld
-individual operators`; no source IDs, addresses, coordinates, EVSE IDs, Public
-Keys, raw point keys, or personal operator names reach the browser.
+The manual workflow [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) runs checks, builds with the correct repository base path, verifies the release artifact allow-list and deploys the static site. The expanded seven-view source commit `c949a46e931b017fb8024ab6329031c3c357da09` completed the GitHub Pages deployment workflow [43405845265](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/43405845265) successfully on 13 November 2026. This records CI deployment evidence, not a new independent browser QA session.
 
-## Interpretation boundary
+## Reproduction boundary
 
-Equipment and point-slot counts remain separate. Power bands use the maximum
-valid declared power token per point. KBA values are registered stock, not
-sales or registrations. BBSR is a historical charging-only geographic
-reference. Ratios, shares, rankings, and stock changes are descriptive and do
-not measure utilization, demand, adequacy, reliability, queueing, energy,
-shortage, surplus, or causality.
-
-Source dates and detailed attribution are in the root
-[`README.md`](../README.md), [`ATTRIBUTION.md`](../ATTRIBUTION.md), and
-[`public/data/geo-attribution.md`](public/data/geo-attribution.md).
+The code here reproduces **the published web presentation using approved aggregate exports**, not the entire official-XLSX-to-DuckDB processing pipeline. Original ingestion modules, the working DuckDB database, raw official workbooks and private project history are intentionally absent. See [reproducibility and deployment](../docs/06-reproducibility-and-deployment.md).
