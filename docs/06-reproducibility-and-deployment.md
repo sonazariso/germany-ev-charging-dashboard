@@ -26,6 +26,8 @@ web/
   public/branding/             Approved runtime branding files
   package.json                 Frontend scripts and pinned dependencies
 data/exports/dashboard/        Sanitized CSV contracts + export_manifest.json
+scripts/22_prepare_operator_export.py
+scripts/test_operator_normalization_candidate.py
 .github/workflows/deploy-pages.yml  Manually initiated Pages build/deploy
 ```
 

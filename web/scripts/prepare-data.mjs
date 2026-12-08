@@ -49,6 +49,7 @@ const expectedNationalTotals = {
 
 const publicOperatorMarker = /(?:\b(?:gmbh|ag|kg|ug|e\.?\s*v\.?|se|ohg|e\.?\s*g\.?|aktiengesellschaft|gesellschaft\s+mit\s+beschränkter\s+haftung|gmbh\s*&\s*co\.?\s*(?:kg|ohg))\b|\b(?:stadtwerke?|gemeindewerke?|gemeinde(?:verwaltung)?|stadtverwaltung|landratsamt|landkreis|kreisfreie\s+stadt|zweckverband|verbandsgemeinde|samtgemeinde|kirchengemeinde|universitätsstadt|universitaet|sparkasse|volksbank|amt|markt)\b)/i
 const privateOrUncertainOperatorMarker = /(?:,|\bc\s*\/\s*o\b|\binh(?:aber(?:in)?)?\b|\beinzel(?:unternehmen|unternehmer(?:in)?|firma|person)\b|\bfreiberuf(?:ler|lich)\b|\bpersonenges(?:ellschaft)?\b|\be\.?\s*k(?:fr)?\.?|\b(?:herr|frau|prof|dr)\.?(?=\s|$)|\bgeschw\.?\b|&\s*(?:sohn|söhne)\b|\b(?:gbr|famil(?:ie|ien)\w*|eheleute|erben|personen(?:gemeinschaft)?|privat\w*)\b)/i
+const contactLikeOperatorMarker = /(?:@|https?:\/\/|www\.)/i
 const withheldOperatorLabel = 'Withheld individual operators'
 const withheldOperatorStatus = 'WITHHELD_INDIVIDUAL_LABELS'
 const publishedOperatorStatus = 'PUBLISHED_LABEL'
@@ -467,7 +468,7 @@ const operatorRows = operatorFile.rows.map((source) => {
   if (!expectedStates.includes(stateName)) throw new Error(`Unexpected operator federal state: ${stateName}`)
   if (![publishedOperatorStatus, withheldOperatorStatus].includes(privacyStatus)) throw new Error(`Unexpected operator privacy status: ${privacyStatus}`)
   if (privacyStatus === withheldOperatorStatus && operatorLabel !== withheldOperatorLabel) throw new Error('Withheld operator row exposes a raw label')
-  if (privacyStatus === publishedOperatorStatus && (!publicOperatorMarker.test(operatorLabel) || privateOrUncertainOperatorMarker.test(operatorLabel))) throw new Error(`Unverified operator label in public export: ${operatorLabel}`)
+  if (privacyStatus === publishedOperatorStatus && (!publicOperatorMarker.test(operatorLabel) || privateOrUncertainOperatorMarker.test(operatorLabel) || contactLikeOperatorMarker.test(operatorLabel))) throw new Error('Unverified or contact-like operator label in public export')
   return {
     operatorLabel,
     operatorPrivacyStatus: privacyStatus,

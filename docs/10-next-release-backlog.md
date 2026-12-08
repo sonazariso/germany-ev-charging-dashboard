@@ -1,8 +1,8 @@
 # Next release backlog: operator display-name correction
 
-Status: **OPEN / PENDING**
+Status: **IMPLEMENTED LOCALLY / PENDING PRODUCTION**
 
-The next Dashboard development and release cycle should separate verified organization display names from contact-like fragments present in the BNetzA `Betreiber` source field. The correction is approved for the next cycle but is not implemented in the current release.
+The next Dashboard development and release cycle should separate verified organization display names from contact-like fragments present in the BNetzA `Betreiber` source field. The correction is implemented and validated in the isolated branch `fix/operator-normalization-20261208`, but it is not production-closed.
 
 ## Approved mappings
 
@@ -20,8 +20,19 @@ The mappings are source-row-scoped and apply only to these three verified organi
 
 The isolated normalization candidate produced the following hashes:
 
-- Candidate `operator_charging_2026_09_30.csv`: `6ed9759e8a9383ce1dca04fa214d66f4eb4b69cc0bd986ebe31926dcf08ced`
+- Candidate `operator_charging_2026_09_30.csv`: `6ed9759e8a9383ce1dca04fa214d66f4eb4b69dfcc0bd986ebe31926dcf08ced`
 - Candidate `web/public/data/dashboard.json`: `1fc7039d0caf0ece515f4754f08ba3872a67a7d9815e34a81c7911582e093999`
+
+The previously supplied task instruction contained a different CSV hash
+(`6ed9759e8a9383ce1dca04fa214d66f4eb4b69cc0bd986ebe31926dcf08ced`). The
+byte-level diagnosis on 2026-12-08 found no difference between the previous
+candidate and the new generated CSV: both are 546,230-byte UTF-8 files with
+LF-only endings, a final newline, the same header, ordered records, quoting and
+parsed content. The candidate and the independent Analytics copy both produce
+`6ed9759e8a9383ce1dca04fa214d66f4eb4b69dfcc0bd986ebe31926dcf08ced`.
+The earlier `...b69cc0...` value is preserved here as historical instruction
+evidence; it is not the hash of either candidate file. The JSON hash matches
+exactly.
 
 Candidate validation passed:
 
@@ -59,6 +70,11 @@ The next release must add or retain regression coverage for:
 11. Operator CSV, dashboard JSON and release-manifest hash validation.
 12. Existing Report 04, Report 05, Report 07, TypeScript and production-build checks.
 
+The isolated implementation passed the source-derived operator regression,
+two deterministic generations, Report 04/05/07 checks, TypeScript validation
+and the production build on 2026-12-08. No production deployment or
+live-dashboard verification has been performed for this correction.
+
 ## Preservation requirements
 
 - Keep raw BNetzA `Betreiber` values unchanged in source workbooks, raw DuckDB data and historical evidence.
@@ -71,4 +87,7 @@ The next release must add or retain regression coverage for:
 
 ## Next action
 
-At the next Dashboard development cycle, implement and validate the isolated candidate in an owner-approved change. Keep this item **OPEN / PENDING** until the active Dashboard release has passed the required tests and received separate release approval.
+Create the reviewed PR and complete the normal merge, deployment and
+live-dashboard verification workflow. Keep this item **OPEN / PENDING** until
+the active Dashboard release has passed the required tests and received
+separate release approval.

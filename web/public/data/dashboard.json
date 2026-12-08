@@ -40,7 +40,7 @@
       },
       {
         "filename": "operator_charging_2026_09_30.csv",
-        "sha256": "5d3e790445bd708d2e24f8dce2aefb0f90a72dda5a6a0c807f1f5695996ef693",
+        "sha256": "6ed9759e8a9383ce1dca04fa214d66f4eb4b69dfcc0bd986ebe31926dcf08ced",
         "role": "Batch 45 privacy-safe operator/state charging fact"
       },
       {
@@ -37175,7 +37175,7 @@
       "fastChargingPointCount": 0
     },
     {
-      "operatorLabel": "Hotel Townhouse Dahlewitz GmbH & Co.m.mang@",
+      "operatorLabel": "Hotel Townhouse Dahlewitz GmbH & Co.",
       "operatorPrivacyStatus": "PUBLISHED_LABEL",
       "bnetzaReferenceDate": "2026-09-30",
       "stateName": "Brandenburg",
@@ -49925,7 +49925,7 @@
       "fastChargingPointCount": 0
     },
     {
-      "operatorLabel": "Gemeinde Holdorfrichter@holdorf.de",
+      "operatorLabel": "Gemeinde Holdorf",
       "operatorPrivacyStatus": "PUBLISHED_LABEL",
       "bnetzaReferenceDate": "2026-09-30",
       "stateName": "Niedersachsen",
@@ -77055,7 +77055,7 @@
       "fastChargingPointCount": 0
     },
     {
-      "operatorLabel": "Autohaus Tiedemann GmbH & Co. KGinfo@autohaus-tiedemann.de",
+      "operatorLabel": "Autohaus Tiedemann GmbH & Co. KG",
       "operatorPrivacyStatus": "PUBLISHED_LABEL",
       "bnetzaReferenceDate": "2026-09-30",
       "stateName": "Schleswig-Holstein",
