@@ -2,6 +2,13 @@
 
 **Status as checked on 13 November 2026:** The GitHub Pages workflow completed **successfully** for the seven-view Batch 51 source commit. The earlier documents claiming that Batch 51 was *still pending publication* described a local pre-release state and are superseded by the GitHub Actions record below. No new source snapshots or dashboard code changes are implied by this documentation revision.
 
+**Operator correction status as checked on 8 December 2026:** The three
+approved source-row-scoped display-name mappings are implemented and locally
+validated on an isolated branch, but are not part of the published site. The
+CSV checksum discrepancy is resolved as an incorrect historical instruction
+value; production merge, deployment and live verification remain pending. See
+the [operator backlog](docs/10-next-release-backlog.md).
+
 ## Current published source and deployment evidence
 
 - Public repository: https://github.com/sonazariso/germany-ev-charging-dashboard

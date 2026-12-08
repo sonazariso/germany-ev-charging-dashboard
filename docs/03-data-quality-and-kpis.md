@@ -78,7 +78,7 @@ The source-aware BNetzA-to-KBA registration-region crosswalk contains **401 rows
 
 ## Privacy and public-extract controls
 
-Public operator data are aggregated by trimmed source label (or withheld bucket), state and BNetzA date. Individual, sole-trader, family or otherwise uncertain labels are conservatively grouped into `Withheld individual operators`: **12,867 equipment** and **19,936 point slots**. The export does not publish individual operator names, equipment or EVSE IDs, exact addresses, coordinates, public keys or point source IDs. A published operator label is not asserted to identify one legal company.
+Public operator data are aggregated by trimmed source label (or withheld bucket), state and BNetzA date. The three approved organization display names are source-row-scoped derived labels; they do not change raw `Betreiber` evidence or assert a broad legal-entity normalization. Individual, sole-trader, family or otherwise uncertain labels are conservatively grouped into `Withheld individual operators`: **12,867 equipment** and **19,936 point slots**. The export does not publish individual operator names, equipment or EVSE IDs, exact addresses, coordinates, public keys or point source IDs. A published operator label is not asserted to identify one legal company.
 
 ## Reproducibility evidence
 
