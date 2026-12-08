@@ -78,6 +78,7 @@ GitHub Actions workflow: [`.github/workflows/deploy-pages.yml`](../.github/workf
 
 - **Initial public baseline:** four routes, commit `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`, [successful run 42016860923](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923) on 5 November 2026.
 - **Expanded seven-view release:** commit `c949a46e931b017fb8024ab6329031c3c357da09`, [successful run 43405845265](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/43405845265) on 13 November 2026. This confirms the CI deployment result, not an independent manual browsing or UX/accessibility audit.
+- **Operator-normalization release:** PR #2 merged as `f86b0cf4e87ca75f7a6f80a744ad5a74acfa9f4c`, [successful workflow #4 / run 48095735510](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/48095735510) on 8 December 2026. The run completed in 38 seconds, and browser screenshots verified the three corrected Report 07 labels and their measures.
 
 The Pages workflow is not triggered automatically by a documentation-only commit; a new deployment requires a new manual dispatch if website assets have changed. Document-only updates can be committed without modifying the already deployed application.
 
