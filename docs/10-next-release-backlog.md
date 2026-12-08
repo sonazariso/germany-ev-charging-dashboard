@@ -1,8 +1,14 @@
 # Next release backlog: operator display-name correction
 
-Status: **IMPLEMENTED LOCALLY / PENDING PRODUCTION**
+Status: **RESOLVED / RELEASED**
 
-The next Dashboard development and release cycle should separate verified organization display names from contact-like fragments present in the BNetzA `Betreiber` source field. The correction is implemented and validated in the isolated branch `fix/operator-normalization-20261208`, but it is not production-closed.
+The approved correction separated verified organization display names from
+contact-like fragments present in the BNetzA `Betreiber` source field. It was
+merged in PR [#2](https://github.com/sonazariso/germany-ev-charging-dashboard/pull/2)
+as `f86b0cf4e87ca75f7a6f80a744ad5a74acfa9f4c` and deployed successfully by
+GitHub Pages workflow [run #4](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/48095735510).
+Browser screenshots verified the three corrected labels and their measures in
+the live Report 07 view.
 
 ## Approved mappings
 
@@ -16,7 +22,7 @@ Source snapshot: BNetzA `2026-09-30`, source ID `bnetza_charging_2026_09_30`.
 
 The mappings are source-row-scoped and apply only to these three verified organization groups. They must not be implemented as broad string replacement.
 
-## Candidate evidence
+## Historical candidate evidence
 
 The isolated normalization candidate produced the following hashes:
 
@@ -34,7 +40,7 @@ The earlier `...b69cc0...` value is preserved here as historical instruction
 evidence; it is not the hash of either candidate file. The JSON hash matches
 exactly.
 
-Candidate validation passed:
+The candidate validation passed before release:
 
 - Three approved source groups, fingerprints, rows, states and measures verified.
 - Equipment: `117,662`.
@@ -70,10 +76,21 @@ The next release must add or retain regression coverage for:
 11. Operator CSV, dashboard JSON and release-manifest hash validation.
 12. Existing Report 04, Report 05, Report 07, TypeScript and production-build checks.
 
-The isolated implementation passed the source-derived operator regression,
-two deterministic generations, Report 04/05/07 checks, TypeScript validation
-and the production build on 2026-12-08. No production deployment or
-live-dashboard verification has been performed for this correction.
+The implementation passed the source-derived operator regression, two
+deterministic generations, Report 04/05/07 checks, TypeScript validation and
+the production build on 2026-12-08.
+
+## Release verification
+
+- Approved BNetzA source snapshot: `2026-09-30`.
+- Final totals: `117,662` equipment, `211,253` charging points and `5,756`
+  operator labels.
+- Browser screenshots confirmed:
+  - `Autohaus Tiedemann GmbH & Co. KG`: 1 equipment, 2 charging points.
+  - `Gemeinde Holdorf`: 2 equipment, 4 charging points.
+  - `Hotel Townhouse Dahlewitz GmbH & Co.`: 7 equipment, 7 charging points.
+- GitHub Pages workflow #4 completed successfully in 38 seconds for merge
+  commit `f86b0cf4e87ca75f7a6f80a744ad5a74acfa9f4c`.
 
 ## Preservation requirements
 
@@ -85,9 +102,7 @@ live-dashboard verification has been performed for this correction.
 - Treat Analytics and Dashboard as independent repositories. Review and apply their corresponding changes separately.
 - Do not modify SQL Server or Power BI artifacts as part of the Dashboard correction.
 
-## Next action
+## Closure
 
-Create the reviewed PR and complete the normal merge, deployment and
-live-dashboard verification workflow. Keep this item **OPEN / PENDING** until
-the active Dashboard release has passed the required tests and received
-separate release approval.
+No further implementation action is pending for this correction. Future
+source refreshes remain subject to the normal validation and release process.

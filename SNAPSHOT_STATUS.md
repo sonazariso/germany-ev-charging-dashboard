@@ -4,19 +4,19 @@
 
 **Operator correction status as checked on 8 December 2026:** The three
 approved source-row-scoped display-name mappings are implemented and locally
-validated on an isolated branch, but are not part of the published site. The
-CSV checksum discrepancy is resolved as an incorrect historical instruction
-value; production merge, deployment and live verification remain pending. See
-the [operator backlog](docs/10-next-release-backlog.md).
+validated and released. PR [#2](https://github.com/sonazariso/germany-ev-charging-dashboard/pull/2)
+merged as `f86b0cf4e87ca75f7a6f80a744ad5a74acfa9f4c`; Pages workflow [run #4](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/48095735510)
+succeeded in 38 seconds. Browser screenshots confirmed the three corrected
+labels in the live Report 07 view. See the [operator backlog](docs/10-next-release-backlog.md).
 
 ## Current published source and deployment evidence
 
 - Public repository: https://github.com/sonazariso/germany-ev-charging-dashboard
 - GitHub Pages site: https://sonazariso.github.io/germany-ev-charging-dashboard/
-- Published source commit: `c949a46e931b017fb8024ab6329031c3c357da09`
-- Completed GitHub Actions workflow: [Publish EV dashboard to GitHub Pages — run 43405845265](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/43405845265), created 2026-11-13, **conclusion: success**
+- Published source commit: `f86b0cf4e87ca75f7a6f80a744ad5a74acfa9f4c`
+- Completed GitHub Actions workflow: [Publish EV dashboard to GitHub Pages — run #4 / 48095735510](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/48095735510), created 2026-12-08, **conclusion: success**, duration 38 seconds
 - Completed deployment steps: installation, deterministic source contract checks, production build, static artifact allow-list check, Pages artifact upload and `Deploy to Pages`
-- Browser confirmation: **not independently repeated as part of this documentation-only update**. Successful GitHub Pages deployment and an independently inspected live interactive site are different evidence types.
+- Browser confirmation: screenshots verified the three corrected operator labels and their displayed measures in Report 07. Successful GitHub Pages deployment and browser evidence are recorded separately from local regression/build checks.
 
 ## Implemented routes in the deployed source
 
@@ -39,6 +39,7 @@ Six numbered reports are implemented. Report numbers 06 and 08 are not included.
 | 2026-11-05 | `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9` · [run 42016860923](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923) | Initial four-route GitHub Pages release was successful |
 | 2026-11-11 | `c949a46e931b017fb8024ab6329031c3c357da09` | Batch 51 candidate source committed; older docs still said deployment pending |
 | 2026-11-13 | [run 43405845265](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/43405845265) | The Batch 51 source was built and successfully deployed to GitHub Pages |
+| 2026-12-08 | `f86b0cf4e87ca75f7a6f80a744ad5a74acfa9f4c` · [run #4 / 48095735510](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/48095735510) | PR #2 operator normalization correction merged and successfully deployed; browser screenshots verified the three corrected labels |
 
 ## Source snapshot values and quality contract
 

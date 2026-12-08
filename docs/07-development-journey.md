@@ -19,6 +19,7 @@ This is a **summary of evidenced project stages**, not a copy of the private/loc
 | **Batches 24–51** | Progressive responsive visual improvements, additional reports, quality/methodology appendix, privacy-screened operator view and release checks | Final public source contains six numbered reports plus unnumbered quality view; no Reports 06/08 |
 | **5 Nov 2026** | Initial independent sanitized public GitHub Pages publication | Four live routes and verified deploy run `42016860923` |
 | **13 Nov 2026** | Latest Pages build/deploy based on Batch 51 source | Seven-view source commit `c949a46e`, verified successful workflow `43405845265` |
+| **8 Dec 2026** | Approved operator display-name correction merged and deployed | PR #2, merge commit `f86b0cf4`, successful Pages workflow #4 in 38 seconds; browser screenshots verified Report 07 labels and measures |
 
 ## Important architecture decisions and trade-offs
 
