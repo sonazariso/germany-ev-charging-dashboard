@@ -68,6 +68,7 @@ The first four stages ran in the **separate analytical working project**. The fi
 7. [Implementation timeline and decisions](docs/07-development-journey.md)
 8. [Portfolio / interview case study](docs/08-portfolio-case-study.md)
 9. [Glossary of important concepts](docs/09-glossary.md)
+10. [Next release backlog](docs/10-next-release-backlog.md)
 
 See also [full source and license attribution](ATTRIBUTION.md), [current deployment status](SNAPSHOT_STATUS.md), and [web application instructions](web/README.md).
 
